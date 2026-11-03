@@ -11,12 +11,12 @@ const nextConfig = {
                       "destination": "/index.html"
               },
               {
-                      "source": "/work/red-room",
-                      "destination": "/work/red-room/index.html"
+                      "source": "/work/videos",
+                      "destination": "/work/videos/index.html"
               },
               {
-                      "source": "/work/red-room/",
-                      "destination": "/work/red-room/index.html"
+                      "source": "/work/videos/",
+                      "destination": "/work/videos/index.html"
               },
               {
                       "source": "/work",
@@ -51,28 +51,28 @@ const nextConfig = {
                       "destination": "/contact/index.html"
               },
               {
-                      "source": "/work/neutral-ground",
-                      "destination": "/work/neutral-ground/index.html"
+                      "source": "/work/weddings",
+                      "destination": "/work/weddings/index.html"
               },
               {
-                      "source": "/work/neutral-ground/",
-                      "destination": "/work/neutral-ground/index.html"
+                      "source": "/work/weddings/",
+                      "destination": "/work/weddings/index.html"
               },
               {
-                      "source": "/work/bare-skin",
-                      "destination": "/work/bare-skin/index.html"
+                      "source": "/work/portraits",
+                      "destination": "/work/portraits/index.html"
               },
               {
-                      "source": "/work/bare-skin/",
-                      "destination": "/work/bare-skin/index.html"
+                      "source": "/work/portraits/",
+                      "destination": "/work/portraits/index.html"
               },
               {
-                      "source": "/work/winter-concrete",
-                      "destination": "/work/winter-concrete/index.html"
+                      "source": "/work/events",
+                      "destination": "/work/events/index.html"
               },
               {
-                      "source": "/work/winter-concrete/",
-                      "destination": "/work/winter-concrete/index.html"
+                      "source": "/work/events/",
+                      "destination": "/work/events/index.html"
               },
               {
                       "source": "/journal/one-colour-one-gesture",

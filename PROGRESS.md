@@ -14,3 +14,24 @@
 
 ## Next task
 - Next feature request from user.
+
+## Rebrand reference (old → new)
+
+### Brand
+- Wordmark (nav only): `Cole Navarro` → `College Productions`
+
+### Navigation
+- Removed `Latest work` item (nav + homepage)
+- `Journal` → `Services`
+
+### Work pages (slugs and headings)
+- `Red Room` → `Videos` — `/work/red-room` → `/work/videos`
+- `Neutral Ground` → `Weddings` — `/work/neutral-ground` → `/work/weddings`
+- `Bare Skin` → `Portraits` — `/work/bare-skin` → `/work/portraits`
+- `Winter Concrete` → `Events` — `/work/winter-concrete` → `/work/events`
+- Untouched: `Indoor Season` (`/work/indoor-season`), `Lifeguard Blue` (`/work/lifeguard-blue`)
+
+### Homepage services section
+- `From the journal` → `Services`
+- Removed clients table
+- Five service cards: Wedding videography, Cinematic videos, Portraits, Graduations & events coverage, Branding for small businesses, Creative photo sessions

@@ -17,14 +17,14 @@ component driven frame by frame - because nothing here was interpreted.
 18 routes:
 
 - `/`
-- `/work/red-room`
+- `/work/videos`
 - `/work`
 - `/about`
 - `/journal`
 - `/contact`
-- `/work/neutral-ground`
-- `/work/bare-skin`
-- `/work/winter-concrete`
+- `/work/weddings`
+- `/work/portraits`
+- `/work/events`
 - `/journal/one-colour-one-gesture`
 - `/journal/tailoring-in-tall-grass`
 - `/journal/packing-light`
