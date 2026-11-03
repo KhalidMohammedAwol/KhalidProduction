@@ -1,0 +1,51 @@
+{
+  "slug": "warm-lamps-cold-coats",
+  "title": "Warm lamps, cold coats",
+  "dateISO": "2026-01-20",
+  "dateLong": "January 20, 2026",
+  "dateShort": "Jan 20",
+  "category": "Lighting",
+  "readingTime": "3 min read",
+  "excerpt": "Dry Creek’s winter coats, shot indoors with nothing but the lamps already in the room.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/WY6hpq1R9K59sxDuRDSxJA1B7M.135p4vu.jpg",
+    "alt": ""
+  },
+  "sections": [
+    {
+      "paragraphs": [
+        "Dry Creek’s winter coats, shot indoors with nothing but the lamps already in the room.",
+        "Outerwear is usually photographed outside, in snow or wind. Dry Creek wanted the opposite feeling: the moment you come home, still wearing the coat, before you take it off.",
+        "We rented a living room with striped furniture and a ceiling full of warm lamps, and decided not to bring a single light of our own."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/ElNV3zhZnNwMZWMR40GxzJH0s.1ktmugo.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "Practical light only",
+      "paragraphs": [
+        "Practicals are the lamps you can see in the frame. They are warm, uneven and a little dim, which is exactly how a real room feels in winter. I swapped two bulbs for brighter ones and moved one lamp closer to the sofa. That was the whole lighting plan.",
+        "Cream coats glow under tungsten. The trick is exposing so the fur keeps its texture while the walls fall into soft shadow."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/8xI8i2k5lNDc6tVzwracDdFFy8.11g4u1d.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "Slow shutter, still hands",
+      "paragraphs": [
+        "Dim rooms mean slower shutter speeds, so we worked in poses that could hold for a breath: sitting, leaning, adjusting sunglasses. The stillness ended up being the mood of the whole campaign."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/5diXhJjOcv0zuKXU7AnIJot7rmM.0l0j0o6.jpg", "alt": "" }
+      ]
+    }
+  ],
+  "relatedSlugs": ["one-colour-one-gesture", "tailoring-in-tall-grass", "packing-light"],
+  "seo": {
+    "title": "Warm lamps, cold coats — Cole Navarro",
+    "description": "Dry Creek’s winter coats, shot indoors with nothing but the lamps already in the room.",
+    "image": "/assets/framerusercontent.com/images/WY6hpq1R9K59sxDuRDSxJA1B7M.135p4vu.jpg"
+  }
+}

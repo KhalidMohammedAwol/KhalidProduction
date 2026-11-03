@@ -1,0 +1,51 @@
+{
+  "slug": "two-white-days",
+  "title": "Two white days",
+  "dateISO": "2025-12-02",
+  "dateLong": "December 2, 2025",
+  "dateShort": "Dec 2",
+  "category": "Architecture",
+  "readingTime": "4 min read",
+  "excerpt": "Photographing a concrete house in fresh snow for Lumen Press, and learning to expose for white.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/bftudZ94p59B7Qi9chyjz9YITY.0v66ppa.jpg",
+    "alt": ""
+  },
+  "sections": [
+    {
+      "paragraphs": [
+        "Photographing a concrete house in fresh snow for Lumen Press, and learning to expose for white.",
+        "Lumen Press asked for one building, for a book about quiet architecture. The house sits on a slope, and the snow arrived the night before we did. For two days the whole landscape was the same white as the sky.",
+        "That makes the concrete look like it is floating, and it makes cameras very confused."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/ypGN2yJ0qL9XtrzYUILxZ8ktMV4.0sy9w5i.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "Snow fools the meter",
+      "paragraphs": [
+        "A light meter wants everything to average out to grey. Point it at snow and it underexposes, turning white into a dull blue-grey. I metered on the concrete instead and opened up a stop and a third, until the snow was bright but still held its surface.",
+        "We waited for overcast light. Direct sun would have drawn hard shadows under the overhang and broken the calm."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/R8wCL9CvEBdFxgEGt30kIZmW7A.0v66ppa.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "Less building, more space",
+      "paragraphs": [
+        "The strongest frames show only part of the house, with a lot of empty white around it. Architecture books love a complete facade. This building made more sense as a fragment: a heavy line hanging in the silence."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/fSLHizWnNUGOZHkIcKWzUqjchDY.0v66ppa.jpg", "alt": "" }
+      ]
+    }
+  ],
+  "relatedSlugs": ["one-colour-one-gesture", "tailoring-in-tall-grass", "packing-light"],
+  "seo": {
+    "title": "Two white days — Cole Navarro",
+    "description": "Photographing a concrete house in fresh snow for Lumen Press, and learning to expose for white.",
+    "image": "/assets/framerusercontent.com/images/bftudZ94p59B7Qi9chyjz9YITY.0v66ppa.jpg"
+  }
+}

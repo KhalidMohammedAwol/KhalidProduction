@@ -1,0 +1,53 @@
+{
+  "slug": "one-colour-one-gesture",
+  "title": "One colour, one gesture",
+  "dateISO": "2026-05-27",
+  "dateLong": "May 27, 2026",
+  "dateShort": "May 27",
+  "category": "Behind the shoot",
+  "readingTime": "4 min read",
+  "excerpt": "Videos was built on a single rule: one colour, one dancer, and no second idea allowed on set.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/JogSk7FSPyzIlgeIQzS9Lwm0ylM.1hider4.jpg",
+    "alt": ""
+  },
+  "sections": [
+    {
+      "paragraphs": [
+        "Videos was built on a single rule: one colour, one dancer, and no second idea allowed on set.",
+        "Hollis & Rye sent a pair of trousers and one word: movement. Everything else was ours to decide. We painted a small studio wall and floor the same red, hired a dancer instead of a model, and agreed that nothing else would enter the frame.",
+        "A single colour sounds like a limitation. On the day it works like a metronome. Every pose is measured against the same background, so the only thing that changes from frame to frame is the body."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/rBNhOzJpNnxpXcJsjFxwKtqOjtQ.0kfh0eo.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "Let the trousers do the talking",
+      "paragraphs": [
+        "Wide trousers only read when they move. We shot at 1/500 and asked for jumps, falls and slow turns, then kept the camera at hip height so the fabric filled the lower half of the frame.",
+        "The best frames came after the dancer stopped performing for us. Around the second hour the movements got smaller and stranger. That is where the sitting and lying pictures come from."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/AMQ4RG2FBR1Avy25zNV5ta3Z5g.1gjfbmc.jpg", "alt": "" },
+        { "src": "/assets/framerusercontent.com/images/NLhmthMWiS1CZnLK6iBGUTwD14.1gjfbmc.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "Editing to one colour",
+      "paragraphs": [
+        "Red is unforgiving in the grade. Push it and skin turns orange, pull it and the room looks like brick. I set the red once on the widest frame, copied it to every picture, and only corrected skin after that.",
+        "If the colour changes between two frames, the story changes too."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/7du2jiCOA9MMdKbd2ycomTrdaGk.1ybr1wv.jpg", "alt": "" }
+      ]
+    }
+  ],
+  "relatedSlugs": ["tailoring-in-tall-grass", "packing-light", "what-a-face-holds"],
+  "seo": {
+    "title": "One colour, one gesture — Cole Navarro",
+    "description": "Videos was built on a single rule: one colour, one dancer, and no second idea allowed on set.",
+    "image": "/assets/framerusercontent.com/images/JogSk7FSPyzIlgeIQzS9Lwm0ylM.1hider4.jpg"
+  }
+}

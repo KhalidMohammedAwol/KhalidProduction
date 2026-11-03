@@ -1,0 +1,42 @@
+{
+  "slug": "weddings",
+  "title": "Weddings",
+  "year": "2025",
+  "category": "Campaign",
+  "client": "Whitlock Tailors",
+  "role": "Photography",
+  "description": "Oversized tailoring in the tall grass outside Marfa, under a sky that refused to clear. Three faces, one quiet palette.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/3qZijgOzas4L3uxsnDnuxha3Y8U.02ktby2.jpg",
+    "alt": "",
+    "position": "center"
+  },
+  "gallery": [
+    {
+      "src": "/assets/framerusercontent.com/images/hgeAjM25yA4BLE3qNsU5AzkQ5E.02ktby2.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/ufOJji7Tewa14dWrolrZLPi4ylg.1swt244.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/xNc7GvHnr1KdV5O9NZbmOJs.1swt244.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/VshtDKlnBayPtXR7p4tdTn6mE.1swt244.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/JmQItXhQQwvQrBVJP5zClSX60.02ktby2.jpg",
+      "alt": ""
+    }
+  ],
+  "next": { "label": "Next project", "slug": "portraits" },
+  "seo": {
+    "title": "Weddings — Cole Navarro",
+    "description": "Oversized tailoring in the tall grass outside Marfa.",
+    "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
+  }
+}

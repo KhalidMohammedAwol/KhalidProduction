@@ -1,19 +1,17 @@
 # PROGRESS.md
 
 ## Current state
-- Next.js 15 + React 19 app serving a Framer snapshot via `beforeFiles` rewrites; 18 routes under `public/`.
-- Git initialized (`main`), committed as `f2a1a18`, force-pushed to `github.com/KhalidMohammedAwol/KhalidProduction.git`.
-- Page-transition (swipe/wipe) animation restored and working.
-
-## Recent decisions
-- Root cause of missing transition: a static-export click interceptor (capture-phase listener calling `location.assign()`) forced full page reloads before Framer's SPA handler ran.
-- Fix: removed that interceptor `<script>` from all 18 `public/**/index.html` files and normalized internal nav hrefs to `./route` (trailing slashes stripped, bare links prefixed with `./`).
+- The Framer snapshot has been migrated to editable Next.js 15 + React 19 App Router pages on the `migration` branch.
+- All 18 canonical routes render from typed JSON content and shared React components.
+- Framer HTML, runtimes, editor code, CMS modules and service-worker asset mappings have been removed; local images and fonts remain.
+- The update tool now reads route attribution from `lib/asset-usage.json`.
+- The page wipe, responsive navigation, parallax, reveals and reduced-motion behavior are implemented without the Framer runtime.
 
 ## Blockers
-- Stale remote branch `selected-work-content` still on origin; deletion not yet decided.
+- None for the React migration.
 
 ## Next task
-- Next feature request from user.
+- Review the `migration` branch, then merge or deploy when ready.
 
 ## Rebrand reference (old → new)
 

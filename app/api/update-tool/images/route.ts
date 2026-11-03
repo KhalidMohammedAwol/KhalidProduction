@@ -1,7 +1,8 @@
-import { readdir, readFile, stat } from "fs/promises"
+import { readdir, stat } from "fs/promises"
 import path from "path"
 import { NextResponse } from "next/server"
 import sharp from "sharp"
+import assetUsage from "../../../../lib/asset-usage.json"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -45,30 +46,6 @@ function parseFileName(fileName: string): { base: string; variant: string; ext: 
   return null
 }
 
-function routeFromFile(file: string): string {
-  const rel = path.relative(PUBLIC_DIR, file).split(path.sep).join("/")
-  if (rel.endsWith("index.html")) {
-    const dir = rel.slice(0, -"index.html".length).replace(/\/$/, "")
-    return dir === "" ? "/" : `/${dir}`
-  }
-  return `/${rel}`
-}
-
-async function collectHtmlFiles(dir: string): Promise<string[]> {
-  const out: string[] = []
-  const entries = await readdir(dir, { withFileTypes: true })
-  for (const entry of entries) {
-    if (entry.name.startsWith(".")) continue
-    const full = path.join(dir, entry.name)
-    if (entry.isDirectory()) {
-      out.push(...(await collectHtmlFiles(full)))
-    } else if (entry.isFile() && entry.name.endsWith(".html")) {
-      out.push(full)
-    }
-  }
-  return out
-}
-
 async function readDimensions(filePath: string) {
   try {
     const meta = await sharp(filePath).metadata()
@@ -107,12 +84,6 @@ export async function GET() {
     groups.set(parsed.base, list)
   }
 
-  const htmlFiles = await collectHtmlFiles(PUBLIC_DIR)
-  const htmlContents = new Map<string, string>()
-  for (const file of htmlFiles) {
-    htmlContents.set(file, await readFile(file, "utf8"))
-  }
-
   const result: Group[] = []
   for (const [base, variants] of groups) {
     variants.sort((a, b) => b.bytes - a.bytes)
@@ -127,11 +98,7 @@ export async function GET() {
         return best
       }, null) ?? variants[0]
 
-    const routes: string[] = []
-    for (const [file, content] of htmlContents) {
-      if (content.includes(base)) routes.push(routeFromFile(file))
-    }
-    routes.sort()
+    const routes = (assetUsage as Record<string, string[]>)[base] ?? []
 
     result.push({ base, preview: preview.url, variants, routes })
   }

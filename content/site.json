@@ -1,0 +1,28 @@
+{
+  "brand": "College Productions",
+  "navigation": [
+    { "label": "Work", "href": "/work" },
+    { "label": "About", "href": "/about" },
+    { "label": "Services", "href": "/journal" },
+    { "label": "Contact", "href": "/contact" }
+  ],
+  "footer": {
+    "copyright": "© 2026 Cole Navarro ▪ Marfa, TX",
+    "links": [
+      { "label": "hello@navarro.studio", "href": "mailto:hello@navarro.studio" },
+      { "label": "Instagram", "href": "https://instagram.com", "newTab": true },
+      { "label": "Vimeo", "href": "https://vimeo.com", "newTab": true },
+      { "label": "Behance", "href": "https://www.behance.net", "newTab": true }
+    ]
+  },
+  "menu": {
+    "kicker": "College Productions",
+    "place": "Marfa, TX ▪ Worldwide",
+    "email": { "label": "hello@navarro.studio", "href": "mailto:hello@navarro.studio" },
+    "socials": [
+      { "label": "Instagram", "href": "https://instagram.com", "newTab": true },
+      { "label": "Vimeo", "href": "https://vimeo.com", "newTab": true },
+      { "label": "Behance", "href": "https://www.behance.net", "newTab": true }
+    ]
+  }
+}

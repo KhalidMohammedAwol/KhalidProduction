@@ -1,0 +1,42 @@
+{
+  "slug": "videos",
+  "title": "Videos",
+  "year": "2026",
+  "category": "Editorial",
+  "client": "Hollis & Rye",
+  "role": "Photography & art direction",
+  "description": "One red room, one dancer and trousers too wide to stand still in. An editorial built on one colour and one gesture.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/dBvzhbzZaeWmLd1BjRT5ePxkAc.0z1stzp.jpg",
+    "alt": "",
+    "position": "center"
+  },
+  "gallery": [
+    {
+      "src": "/assets/framerusercontent.com/images/rBNhOzJpNnxpXcJsjFxwKtqOjtQ.0kfh0eo.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/NLhmthMWiS1CZnLK6iBGUTwD14.1gjfbmc.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/7du2jiCOA9MMdKbd2ycomTrdaGk.1ybr1wv.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/AMQ4RG2FBR1Avy25zNV5ta3Z5g.1gjfbmc.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/JogSk7FSPyzIlgeIQzS9Lwm0ylM.1hider4.jpg",
+      "alt": ""
+    }
+  ],
+  "next": { "label": "Next project", "slug": "weddings" },
+  "seo": {
+    "title": "Videos — Cole Navarro",
+    "description": "One red room, one dancer and trousers too wide to stand still in.",
+    "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
+  }
+}

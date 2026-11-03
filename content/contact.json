@@ -1,0 +1,19 @@
+{
+  "seo": {
+    "title": "Contact — Cole Navarro",
+    "description": "Tell me the date and the light. I reply within two working days.",
+    "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
+  },
+  "email": { "label": "hello@navarro.studio", "href": "mailto:hello@navarro.studio" },
+  "workLabel": "Work with me",
+  "intro": "I take on a handful of editorials, campaigns, short films and portraits every year, in Texas and wherever the story takes me. Tell me about the project, the place and the people, and I’ll get back to you within two working days.",
+  "locationLabel": "Based in",
+  "location": "Marfa, TX ▪ Worldwide",
+  "socialsLabel": "Socials",
+  "socials": [
+    { "label": "Instagram", "href": "https://instagram.com", "newTab": true },
+    { "label": "Vimeo", "href": "https://vimeo.com", "newTab": true },
+    { "label": "Behance", "href": "https://www.behance.net", "newTab": true }
+  ],
+  "directLabel": "Or write directly to"
+}

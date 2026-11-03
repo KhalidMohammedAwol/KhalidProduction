@@ -1,0 +1,123 @@
+{
+  "seo": {
+    "title": "About — Cole Navarro",
+    "description": "Photographer and filmmaker based in Marfa, Texas. The three settings I work by and four ways to work together.",
+    "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
+  },
+  "hero": {
+    "label": "About",
+    "title": "Cole Navarro",
+    "image": {
+      "src": "/assets/framerusercontent.com/images/aZCpIHdn9pmXUqMaAjkWkBv5s.18rbhms.jpg",
+      "alt": ""
+    },
+    "meta": ["Since 2014", "Marfa, Texas", "Photographer & filmmaker"]
+  },
+  "statement": {
+    "label": "What moves me",
+    "text": "I photograph people, places and the things they make, from West Texas to wherever the work takes me. Twelve years in, I still pack light and let the day decide.",
+    "body": "Stills and motion from the same eye and the same small crew. Editorial when a magazine needs a story, campaign when a brand needs a mood, a short film when a still is not enough. Based in Marfa, Texas, working wherever the brief goes."
+  },
+  "bands": [
+    {
+      "image": {
+        "src": "/assets/framerusercontent.com/images/UTt3QJ97TVM8bLH1QBnFLdzCcsU.1hq1qb1.png",
+        "alt": ""
+      },
+      "caption": "[ Shooting since 2014 ]",
+      "lines": ["Stills", "And", "Motion"]
+    },
+    {
+      "image": {
+        "src": "/assets/framerusercontent.com/images/qE2vWcxde4ba5LJGXKnEciNid5U.0a50crg.jpg",
+        "alt": ""
+      },
+      "caption": "Marfa, Texas ▪ Worldwide",
+      "lines": ["Wide", "Open", "Country"]
+    },
+    {
+      "image": {
+        "src": "/assets/framerusercontent.com/images/5j5ekoRDdxjA7ehyH5lRby4PS4.03bobjf.jpg",
+        "alt": ""
+      },
+      "caption": "Available light ▪ One small crew",
+      "lines": ["Light", "Place", "People"]
+    }
+  ],
+  "numbers": {
+    "label": "Three numbers I work by",
+    "lead": "Every shoot starts from three settings",
+    "body": "Not rules, a starting point: they decide how the pictures feel before anyone looks through the lens. If your project needs someone who travels light and works fast, that’s where I come in.",
+    "cta": { "label": "Book a shoot", "href": "/contact" },
+    "cards": [
+      {
+        "index": "01",
+        "title": "Close enough, sharp enough",
+        "description": "Wide enough to let the place in, tight enough to keep the eye on the person. Most of my work lives here.",
+        "value": "f/2.8",
+        "uses": ["Portraits on location", "Street and documentary", "Products in real places"],
+        "art": {
+          "src": "/assets/framerusercontent.com/images/IEyNl4euaUcaDthdMqEEBnBVL7A.1knayly.svg",
+          "alt": ""
+        }
+      },
+      {
+        "index": "02",
+        "title": "Fast enough to keep it",
+        "description": "Wind, horses, kids, a truck on a dirt road: out here nothing waits for the photographer. 1/500 keeps the moment.",
+        "value": "1/500",
+        "uses": ["Handheld, walking", "Wind and dust", "Hands that move"],
+        "art": {
+          "src": "/assets/framerusercontent.com/images/2bQwJz8LBFdsY8EfwDscxTIVs.1knayly.svg",
+          "alt": ""
+        }
+      },
+      {
+        "index": "03",
+        "title": "One film speed",
+        "description": "I load 400 and leave it. Enough for a grey morning, forgiving under a hard Texas noon, and the grain looks like film, not noise.",
+        "value": "400",
+        "uses": ["Sunrise to sunset", "Natural light first", "Grain kept in the grade"],
+        "art": {
+          "src": "/assets/framerusercontent.com/images/5MzwJqAXETgD8c1QqEiuAB6qd0E.1knayly.svg",
+          "alt": ""
+        }
+      }
+    ]
+  },
+  "commissions": {
+    "label": "Commissions",
+    "intro": "Four ways to work together. Most projects mix two of them, and every one starts with a call about the light.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Editorial",
+        "meta": "Crew 2 ▪ 1–3 days",
+        "description": "A focused story made with a magazine, publication or independent team.",
+        "deliverables": ["Creative direction", "Portrait and location photography", "A considered edit for print and web"]
+      },
+      {
+        "number": "02",
+        "title": "Campaigns",
+        "meta": "Crew 4 ▪ 2–5 days",
+        "description": "A visual world for a launch, collection or brand chapter.",
+        "deliverables": ["Concept and treatment", "Stills and motion coverage", "Campaign edit and social crops"]
+      },
+      {
+        "number": "03",
+        "title": "Short films",
+        "meta": "Crew 3–6 ▪ 1–3 weeks",
+        "description": "Documentary-led films with the same restraint and attention as the photographs.",
+        "deliverables": ["Story and shot planning", "Direction and production", "Edit, grade and delivery"]
+      },
+      {
+        "number": "04",
+        "title": "Portraits",
+        "meta": "Crew 1 ▪ 2 hours",
+        "description": "Close, honest portraits in available light, on location or in the studio.",
+        "deliverables": ["Pre-shoot conversation", "Two-hour session", "Selected, retouched finals"]
+      }
+    ]
+  },
+  "quote": "“I DON’T CHASE THE LIGHT. I SHOW UP EARLY, STAY LATE, AND LET FIND THE PICTURE.”"
+}

@@ -1,0 +1,51 @@
+{
+  "slug": "colour-at-high-noon",
+  "title": "Colour at high noon",
+  "dateISO": "2026-02-11",
+  "dateLong": "February 11, 2026",
+  "dateShort": "Feb 11",
+  "category": "Technique",
+  "readingTime": "4 min read",
+  "excerpt": "Everybody avoids the midday sun. For North Current’s swimwear, it was the whole point.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/YWnfh0KKJnydXpFe7vl7gskwqaE.1gjfbmc.jpg",
+    "alt": ""
+  },
+  "sections": [
+    {
+      "paragraphs": [
+        "Everybody avoids the midday sun. For North Current’s swimwear, it was the whole point.",
+        "The usual advice is to shoot early or late. For Lifeguard Blue we did the opposite: every frame between eleven and two, when the sky is at its deepest blue and the shadows fall straight down.",
+        "Hard noon light flattens faces, but it saturates everything else. Red towers, blue fabric and wet skin all turn up to full volume."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/BPQWuLdDriRdMX8br9oCvImInBw.1gjfbmc.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "Work with the shadows",
+      "paragraphs": [
+        "With the sun overhead, eyes disappear under brows. So we hid them on purpose: sunglasses, cropped heads, bodies turned toward the light. The campaign became about skin, fabric and colour instead of faces.",
+        "I exposed for the brightest skin and let the shadows go deep. A reflector would have softened the pictures into something ordinary."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/vjV58zA2etaiVyFdajwhTb0BMJ4.0lzinqv.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "Keep the grade honest",
+      "paragraphs": [
+        "Saturated pictures tempt you to push further. I did the opposite in the edit: brought the blues down a touch, kept the reds exactly as the camera saw them, and left the grain. The heat should feel real, not painted."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/PHK4f1u2mFyrrrYMU8gapYAxR5A.04lyrxd.jpg", "alt": "" }
+      ]
+    }
+  ],
+  "relatedSlugs": ["one-colour-one-gesture", "tailoring-in-tall-grass", "packing-light"],
+  "seo": {
+    "title": "Colour at high noon — Cole Navarro",
+    "description": "Everybody avoids the midday sun. For North Current’s swimwear, it was the whole point.",
+    "image": "/assets/framerusercontent.com/images/YWnfh0KKJnydXpFe7vl7gskwqaE.1gjfbmc.jpg"
+  }
+}

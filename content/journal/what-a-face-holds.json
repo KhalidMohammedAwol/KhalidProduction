@@ -1,0 +1,49 @@
+{
+  "slug": "what-a-face-holds",
+  "title": "What a face holds",
+  "dateISO": "2026-03-18",
+  "dateLong": "March 18, 2026",
+  "dateShort": "Mar 18",
+  "category": "Portraits",
+  "readingTime": "4 min read",
+  "excerpt": "Close portraits in available light, and why I stopped asking people to relax.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/GAMG5FdVmDFxea54002vmWs4co.1gjfbmc.jpg",
+    "alt": ""
+  },
+  "sections": [
+    {
+      "paragraphs": [
+        "Close portraits in available light, and why I stopped asking people to relax.",
+        "Portraits started as a lens test and turned into two winters of portraits. The idea never changed: get close enough to see pores and freckles, use only the light in the room, and keep the retouching to dust on the sensor.",
+        "Close portraits make people nervous. The camera is a hand’s width from their face, and there is nowhere to hide."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/q8bYHb5TLDGcVCbos4LNNxDUFww.1gjfbmc.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "Don’t ask for calm",
+      "paragraphs": [
+        "Telling someone to relax is the fastest way to make them tense. I talk about anything else, keep shooting while they answer, and wait for the moment they forget the lens is there. It usually arrives around frame two hundred.",
+        "The light is whatever the room gives: a window, a lamp, a white wall bouncing the sun. I move the person, never the light."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/z5aBuLLCpCj2HwNTW1tLjgAsw.1qbx0kz.jpg", "alt": "" },
+        { "src": "/assets/framerusercontent.com/images/DvwCPLER5rLmzTeXm6EuDdfCo.0v66ppa.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "What stays in the edit",
+      "paragraphs": [
+        "Freckles, a stray hair, the red around an eye after a long day. Most beauty retouching removes exactly the things that make a face readable. I keep them, and after the first surprise the sitters usually thank me for it."
+      ]
+    }
+  ],
+  "relatedSlugs": ["one-colour-one-gesture", "tailoring-in-tall-grass", "packing-light"],
+  "seo": {
+    "title": "What a face holds — Cole Navarro",
+    "description": "Close portraits in available light, and why I stopped asking people to relax.",
+    "image": "/assets/framerusercontent.com/images/GAMG5FdVmDFxea54002vmWs4co.1gjfbmc.jpg"
+  }
+}

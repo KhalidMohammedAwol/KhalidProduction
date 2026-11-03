@@ -1,0 +1,52 @@
+{
+  "slug": "packing-light",
+  "title": "Packing light for the road",
+  "dateISO": "2026-04-30",
+  "dateLong": "April 30, 2026",
+  "dateShort": "Apr 30",
+  "category": "Kit",
+  "readingTime": "3 min read",
+  "excerpt": "What fits in one bag when a job starts in Marfa and ends six hundred miles away.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/Cb476Tjqi5MTSV2FcaB3fENZ5M.0v66ppa.jpg",
+    "alt": ""
+  },
+  "sections": [
+    {
+      "paragraphs": [
+        "What fits in one bag when a job starts in Marfa and ends six hundred miles away.",
+        "Most of my jobs start with a long drive. Marfa is beautiful and far from everything, so I learned to pack as if nothing can be bought on the way. It usually can’t.",
+        "The rule is simple: if I did not use it on the last three shoots, it stays home."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/xIALKlRCIGRUnIWdzWLSxjbkk.1gjfbmc.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "The camera side",
+      "paragraphs": [
+        "One body and one spare, same model, same batteries.",
+        "A 35 mm and an 85 mm. The 35 does places, the 85 does people.",
+        "A small flash I rarely use and never leave behind.",
+        "Twice the memory cards I think I need.",
+        "That is it. Zooms, a third lens and the big tripod stay in the studio."
+      ],
+      "images": [
+        { "src": "/assets/framerusercontent.com/images/xNc7GvHnr1KdV5O9NZbmOJs.1swt244.jpg", "alt": "" },
+        { "src": "/assets/framerusercontent.com/images/P2vhRxhhPF0e3V7qRtkohvfyjxc.0lzinqv.jpg", "alt": "" }
+      ]
+    },
+    {
+      "title": "Everything around it",
+      "paragraphs": [
+        "A cooler with water and fruit, a folding chair, sunscreen, a warm layer for the desert night and a paper map for the stretches with no signal. The chair has saved more shoots than any lens: long waits for light are easier sitting down."
+      ]
+    }
+  ],
+  "relatedSlugs": ["one-colour-one-gesture", "tailoring-in-tall-grass", "what-a-face-holds"],
+  "seo": {
+    "title": "Packing light for the road — Cole Navarro",
+    "description": "What fits in one bag when a job starts in Marfa and ends six hundred miles away.",
+    "image": "/assets/framerusercontent.com/images/Cb476Tjqi5MTSV2FcaB3fENZ5M.0v66ppa.jpg"
+  }
+}

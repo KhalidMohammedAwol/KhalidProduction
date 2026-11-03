@@ -1,0 +1,42 @@
+{
+  "slug": "events",
+  "title": "Events",
+  "year": "2024",
+  "category": "Architecture",
+  "client": "Lumen Press",
+  "role": "Photography",
+  "description": "A concrete house over fresh snow, shot across two white days for a book about quiet buildings. Glass full of sky.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/VbBMn3BSzRUXWP4aiSSICaponig.0v66ppa.jpg",
+    "alt": "",
+    "position": "center"
+  },
+  "gallery": [
+    {
+      "src": "/assets/framerusercontent.com/images/ypGN2yJ0qL9XtrzYUILxZ8ktMV4.0sy9w5i.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/fSLHizWnNUGOZHkIcKWzUqjchDY.0v66ppa.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/Cb476Tjqi5MTSV2FcaB3fENZ5M.0v66ppa.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/R8wCL9CvEBdFxgEGt30kIZmW7A.0v66ppa.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/bftudZ94p59B7Qi9chyjz9YITY.0v66ppa.jpg",
+      "alt": ""
+    }
+  ],
+  "next": { "label": "Next project", "slug": "lifeguard-blue" },
+  "seo": {
+    "title": "Events — Cole Navarro",
+    "description": "A concrete house over fresh snow, shot for a book about quiet buildings.",
+    "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
+  }
+}

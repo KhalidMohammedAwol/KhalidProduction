@@ -1,0 +1,95 @@
+{
+  "seo": {
+    "title": "Cole Navarro — Photographer & filmmaker in Marfa, Texas",
+    "description": "Editorials, campaigns, portraits and short films by Cole Navarro, shot in West Texas and wherever the story goes.",
+    "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
+  },
+  "hero": {
+    "title": "NAVARRO STUDIO",
+    "image": {
+      "src": "/assets/framerusercontent.com/images/lALcm2ahhwXUzSlPA86lPNQpZ8o.19oms8j.jpg",
+      "alt": ""
+    }
+  },
+  "intro": {
+    "label": "Intro",
+    "lead": "I’m Cole Navarro, a photographer and filmmaker based in Marfa, Texas. I work wherever the story is: open roads, busy sets, small kitchens, rooftops and a lot of sky.",
+    "body": "For twelve years I’ve shot editorials, campaigns and short films for brands and magazines that would rather be remembered than liked. Stills and motion, one eye, one small crew.",
+    "portrait": {
+      "src": "/assets/framerusercontent.com/images/wQEiZ63BKt2CzMMpXJTpEcZnjM.04w397s.jpg",
+      "alt": ""
+    },
+    "cta": { "label": "About me", "href": "/about" }
+  },
+  "selected": {
+    "title": "Selected work",
+    "slugs": ["videos", "weddings", "portraits", "events"]
+  },
+  "allProjects": {
+    "label": "View all projects",
+    "href": "/work",
+    "note": "06 projects"
+  },
+  "marquee": "Big sky, small crew",
+  "services": {
+    "heading": "Services",
+    "intro": "Wedding videography, cinematic videos, portraits, graduations, events coverage, branding for small businesses and creative photo sessions.",
+    "items": [
+      {
+        "dateLabel": "May 27",
+        "title": "Wedding Videography",
+        "excerpt": "Cinematic wedding films, from the first look to the last dance.",
+        "href": "/journal/one-colour-one-gesture",
+        "image": {
+          "src": "/assets/framerusercontent.com/images/JogSk7FSPyzIlgeIQzS9Lwm0ylM.1hider4.jpg",
+          "alt": ""
+        }
+      },
+      {
+        "dateLabel": "May 12",
+        "title": "Cinematic Videos",
+        "excerpt": "Promos, brand films and short-form video that move.",
+        "href": "/journal/tailoring-in-tall-grass",
+        "image": {
+          "src": "/assets/framerusercontent.com/images/hgeAjM25yA4BLE3qNsU5AzkQ5E.02ktby2.jpg",
+          "alt": ""
+        }
+      },
+      {
+        "dateLabel": "Apr 30",
+        "title": "Portraits & Graduations",
+        "excerpt": "Editorial portraits, graduation sessions and creative photo sessions.",
+        "href": "/journal/packing-light",
+        "image": {
+          "src": "/assets/framerusercontent.com/images/xIALKlRCIGRUnIWdzWLSxjbkk.1gjfbmc.jpg",
+          "alt": ""
+        }
+      },
+      {
+        "dateLabel": "Mar 18",
+        "title": "Events Coverage",
+        "excerpt": "Clean, candid coverage for events of every size.",
+        "href": "/journal/what-a-face-holds",
+        "image": {
+          "src": "/assets/framerusercontent.com/images/q8bYHb5TLDGcVCbos4LNNxDUFww.1gjfbmc.jpg",
+          "alt": ""
+        }
+      },
+      {
+        "dateLabel": "Feb 11",
+        "title": "Branding for Small Businesses",
+        "excerpt": "Photography and video that give small brands a bigger presence.",
+        "href": "/journal/colour-at-high-noon",
+        "image": {
+          "src": "/assets/framerusercontent.com/images/YWnfh0KKJnydXpFe7vl7gskwqaE.1gjfbmc.jpg",
+          "alt": ""
+        }
+      }
+    ]
+  },
+  "closing": {
+    "title": "Let’s talk",
+    "place": "Marfa, TX ▪ Worldwide",
+    "cta": { "label": "Book a shoot", "href": "/contact" }
+  }
+}

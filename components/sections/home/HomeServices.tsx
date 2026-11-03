@@ -1,0 +1,37 @@
+import Link from "next/link";
+import type { HomeContent } from "../../../content/types";
+import { Arrow } from "../../ui/Arrow";
+
+interface HomeServicesProps {
+  content: HomeContent["services"];
+}
+
+export function HomeServices({ content }: HomeServicesProps) {
+  return (
+    <section className="services">
+      <div className="services__head content-pad">
+        <h2 className="display">{content.heading}</h2>
+        <p>{content.intro}</p>
+      </div>
+      <div className="services__labels mono content-pad" aria-hidden="true">
+        <span>Date</span>
+        <span>Service</span>
+        <span>Details</span>
+        <span>Open</span>
+      </div>
+      <div className="services__list">
+        {content.items.map((item) => (
+          <Link key={item.title} href={item.href} className="service-row">
+            <span className="mono">{item.dateLabel}</span>
+            <h3 className="display">{item.title}</h3>
+            <p>{item.excerpt}</p>
+            <span className="service-row__arrow">
+              <Arrow direction="right" />
+            </span>
+            <img src={item.image.src} alt="" className="service-row__preview" />
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}

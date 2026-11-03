@@ -1,0 +1,42 @@
+{
+  "slug": "indoor-season",
+  "title": "Indoor Season",
+  "year": "2025",
+  "category": "Campaign",
+  "client": "Dry Creek Outerwear",
+  "role": "Photography",
+  "description": "Dry Creek’s winter coats shot indoors, on a striped sofa in warm lamp light. Dressed for the cold, staying in anyway.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/rUPplPlH9n3xjhtBG3JJktH3k.02ipttn.jpg",
+    "alt": "",
+    "position": "center"
+  },
+  "gallery": [
+    {
+      "src": "/assets/framerusercontent.com/images/ElNV3zhZnNwMZWMR40GxzJH0s.1ktmugo.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/5diXhJjOcv0zuKXU7AnIJot7rmM.0l0j0o6.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/xIALKlRCIGRUnIWdzWLSxjbkk.1gjfbmc.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/8xI8i2k5lNDc6tVzwracDdFFy8.11g4u1d.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/WY6hpq1R9K59sxDuRDSxJA1B7M.135p4vu.jpg",
+      "alt": ""
+    }
+  ],
+  "next": { "label": "Previous project", "slug": "lifeguard-blue" },
+  "seo": {
+    "title": "Indoor Season — Cole Navarro",
+    "description": "Dry Creek’s winter coats shot indoors in warm lamp light.",
+    "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "lifeguard-blue",
+  "title": "Lifeguard Blue",
+  "year": "2024",
+  "category": "Campaign",
+  "client": "North Current",
+  "role": "Photography & direction",
+  "description": "Swimwear shot at peak heat, when colour stops being subtle: blue sky, red towers and nowhere to hide from the sun.",
+  "cover": {
+    "src": "/assets/framerusercontent.com/images/NaUfjBExI3chnOuVfNyu3HktHg4.1gjfbmc.jpg",
+    "alt": "",
+    "position": "center"
+  },
+  "gallery": [
+    {
+      "src": "/assets/framerusercontent.com/images/BPQWuLdDriRdMX8br9oCvImInBw.1gjfbmc.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/PHK4f1u2mFyrrrYMU8gapYAxR5A.04lyrxd.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/P2vhRxhhPF0e3V7qRtkohvfyjxc.0lzinqv.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/vjV58zA2etaiVyFdajwhTb0BMJ4.0lzinqv.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/assets/framerusercontent.com/images/YWnfh0KKJnydXpFe7vl7gskwqaE.1gjfbmc.jpg",
+      "alt": ""
+    }
+  ],
+  "next": { "label": "Next project", "slug": "indoor-season" },
+  "seo": {
+    "title": "Lifeguard Blue — Cole Navarro",
+    "description": "Swimwear shot at peak heat for North Current.",
+    "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
+  }
+}

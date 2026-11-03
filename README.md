@@ -1,64 +1,42 @@
-# alive-objects-149027.framer.app
+# College Productions
 
-An exact copy of the published site, in a Next.js project.
+The published Framer site is now an editable Next.js App Router application.
+All 18 public routes render from React components and typed local content; the
+served site no longer depends on the Framer runtime or CMS.
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-## What this is
+Production checks:
 
-Every page is a file under `public/`, copied from the published site and served
-byte for byte by a rewrite in `next.config.mjs`. It renders exactly as Framer
-published it, including the parts a rebuild cannot reach - a WebGL canvas, a
-component driven frame by frame - because nothing here was interpreted.
+```bash
+npm run lint
+npm run build
+npm run test:e2e
+```
 
-18 routes:
+## Structure
 
-- `/`
-- `/work/videos`
-- `/work`
-- `/about`
-- `/journal`
-- `/contact`
-- `/work/weddings`
-- `/work/portraits`
-- `/work/events`
-- `/journal/one-colour-one-gesture`
-- `/journal/tailoring-in-tall-grass`
-- `/journal/packing-light`
-- `/journal/what-a-face-holds`
-- `/journal/colour-at-high-noon`
-- `/work/indoor-season`
-- `/work/lifeguard-blue`
-- `/journal/warm-lamps-cold-coats`
-- `/journal/two-white-days`
+- `app/(site)/` contains the home, work, about, journal and contact routes.
+- `app/(site)/work/[slug]/` renders all six project pages from static params.
+- `app/(site)/journal/[slug]/` renders all seven article pages from static params.
+- `content/` owns visible copy, link targets, image paths, ordering and SEO data.
+- `components/` contains the shared UI, layout, cards, motion and page sections.
+- `styles/globals.css` contains the responsive design system and local font faces.
+- `public/assets/` contains the retained image and font files.
+- `app/update-tool/` contains the existing image replacement workflow.
 
-## What this is not
+Edit page content in `content/`, not inside the rendered page components.
+Images keep their original filenames so the update tool can continue replacing
+every responsive variant in a group.
 
-Source you can edit. The markup is Framer's, minified, alongside its runtime -
-you can host it, put your domain on it and add pages of your own around it, but
-changing the design means changing it in Framer and exporting again.
+## Route behavior
 
-## Making it editable anyway
-
-Two ways. The quick one: export the plugin's React / Next.js tier instead. It
-rebuilds the pages as components with their own stylesheet - readable at once,
-and not pixel-identical.
-
-The thorough one: convert this copy by hand. Nothing here is fetched from
-Framer, so the whole site is already in this folder and the work can be done
-offline, at any number of pages, keeping the pixels.
-
-`.claude/skills/framer-export-to-react/SKILL.md` is that second method written
-down: what to keep, what to rebuild, and the question to answer before either.
-That folder is hidden - `ls -a` in a terminal, Shift-Command-. in Finder.
-Open this folder in a coding agent that reads `.claude/skills` - Claude Code
-does - and ask it to make the site editable; it will find the skill on its own.
-Or read it yourself. It is prose, not a script.
-
-## Adding your own pages
-
-Anything you add under `app/` works normally, as long as its route is not one
-of the rewrites above - those are answered by the copy before Next sees them.
+The retired Framer service worker is replaced by `/f2c-sw.js`, which unregisters
+itself for visitors with an old registration. Navigation uses the Next.js App
+Router, with the original page-wipe motion, responsive menu, image parallax,
+scroll reveals and reduced-motion fallbacks.
