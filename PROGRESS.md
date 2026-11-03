@@ -1,18 +1,16 @@
 # PROGRESS.md
 
 ## Current state
-- Next.js 15 + React 19 + TypeScript project (`alive-objects-149027-framer-app`).
-- Serves a byte-for-byte copy of a published Framer site via rewrites in `next.config.mjs`; 18 routes live under `public/`.
-- Editable code exists only under `app/` (`layout.tsx`, `page.tsx`).
-- Not a git repository; no version-control tracking.
-- `README.md` documents the intended export/editability workflow.
+- Next.js 15 + React 19 app serving a Framer snapshot via `beforeFiles` rewrites; 18 routes under `public/`.
+- Git initialized (`main`), committed as `f2a1a18`, force-pushed to `github.com/KhalidMohammedAwol/KhalidProduction.git`.
+- Page-transition (swipe/wipe) animation restored and working.
 
 ## Recent decisions
-- None recorded yet (initial project-state setup).
+- Root cause of missing transition: a static-export click interceptor (capture-phase listener calling `location.assign()`) forced full page reloads before Framer's SPA handler ran.
+- Fix: removed that interceptor `<script>` from all 18 `public/**/index.html` files and normalized internal nav hrefs to `./route` (trailing slashes stripped, bare links prefixed with `./`).
 
 ## Blockers
-- No git repository to track changes.
-- `README.md` references `.claude/skills/framer-export-to-react/SKILL.md`, which is absent.
+- Stale remote branch `selected-work-content` still on origin; deletion not yet decided.
 
 ## Next task
-- Decide the editability path (plugin React export vs. hand conversion), or add new pages under `app/`.
+- Next feature request from user.
