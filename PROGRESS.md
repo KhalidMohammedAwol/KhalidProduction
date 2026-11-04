@@ -8,6 +8,7 @@
 - The update tool now reads route attribution from `lib/asset-usage.json`.
 - The page wipe, responsive navigation, parallax, reveals and reduced-motion behavior are implemented without the Framer runtime.
 - Project detail galleries now repeat the five-image layout four times, producing 20 images per work page while preserving each section's sticky/stacked behavior.
+- Each project gallery image is now a button that opens a fullscreen lightbox with close, previous, next, Escape and arrow-key controls; the original gallery layout remains unchanged.
 - Automated verification covers all 18 routes in desktop and phone projects, plus navigation history, mobile-menu focus handling, accordions, work previews, the image API and worker retirement.
 - The local React development server is available at `http://localhost:3000`; the image update tool is at `/update-tool`.
 
@@ -21,6 +22,7 @@
 - `npx tsc --noEmit` — passed.
 - `npm run lint` — passed.
 - Combined migration verification suite — 97 passed, 3 skipped (phone-only skips for pointer-hover behaviors).
+- Lightbox regression run — 101 passed, 3 skipped across the complete migration verification directory.
 - Focused suites added for home sections, hover canvas, parallax/project motion, plus earlier home-parity, page-transition and project-gallery suites.
 
 ## Blockers
@@ -133,3 +135,7 @@ Acceptance: all six project pages keep the current hero/story/gallery geometry a
 4. Run targeted ESLint for modified TS/TSX, `npx tsc --noEmit`, `git diff --check`, and affected regression specs. Run the combined three-spec suite after shared motion/styles change. A full production build is a separate release check, not a replacement for visual testing; do not run one concurrently with a dev server sharing `.next`.
 5. Remaining verification gaps: compare the page wipe in a frame-by-frame capture against the original animated source where available, and test scrolling/touch on real phone hardware. Browser emulation is not hardware validation. Unsupported View Transition browsers should retain usable navigation.
 6. Temporary evidence under `/tmp/home-parity` and `/tmp/project-parity` may disappear. Keep durable measurement summaries and reproduction instructions in `migration/verification/`; do not treat temporary captures as permanent baselines. Update this file with actual results and remaining limitations before marking parity complete.
+
+## Planned Bunny Stream integration
+
+Implementation has not started. See [Bunny Stream implementation plan](plans/bunny-stream-implementation.md) for scoped agent packets B0–B6, dependencies/effort, typed content contracts, featured autoplay policy, moving previews, optional homepage loop, loading budgets, regression checks and independent rollback flags. Actual Bunny library/video IDs, verified preview assets and a short hero reel are required before live validation. Preserve the current parity fixes; do not repurpose the shared photo gallery for video playback.
