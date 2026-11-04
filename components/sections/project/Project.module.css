@@ -98,6 +98,10 @@
   overflow: clip;
 }
 
+.gallery .group {
+  display: contents;
+}
+
 .gallery .full,
 .gallery .half,
 .gallery .sticky {

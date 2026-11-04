@@ -12,10 +12,10 @@ for (const slug of slugs) {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(`/work/${slug}`, { waitUntil: "networkidle" });
     const images = page.locator(".project-gallery__item img");
-    await expect(images).toHaveCount(5);
+    await expect(images).toHaveCount(20);
     const viewport = page.viewportSize()!;
-    const sticky = page.locator(".project-gallery__sticky");
-    const block = page.locator(".project-gallery__sticky-block");
+    const sticky = page.locator(".project-gallery__sticky").first();
+    const block = page.locator(".project-gallery__sticky-block").first();
     const bounds = (await block.boundingBox())!;
 
     if (viewport.width >= 810) {
@@ -37,7 +37,7 @@ for (const slug of slugs) {
       await expect(sticky).toHaveCSS("position", "relative");
       const items = page.locator(".project-gallery__item");
       let bottom = 0;
-      for (let index = 0; index < 5; index++) {
+      for (let index = 0; index < 20; index++) {
         const item = (await items.nth(index).boundingBox())!;
         const dimensions = await images.nth(index).evaluate((image) => ({
           width: Number(image.getAttribute("width")),
@@ -70,7 +70,7 @@ for (const width of [809, 810, 1199, 1200]) {
     expect((await hero.boundingBox())!.height).toBe(1000);
     await expect(hero.locator("h1")).toHaveCSS("font-size", width < 810 ? "40px" : width < 1200 ? "48px" : "64px");
     await expect(page.locator(".project-gallery")).toHaveCSS("padding-left", width < 810 ? "16px" : width < 1200 ? "20px" : "24px");
-    await expect(page.locator(".project-gallery__sticky")).toHaveCSS("position", width < 810 ? "relative" : "sticky");
+    await expect(page.locator(".project-gallery__sticky").first()).toHaveCSS("position", width < 810 ? "relative" : "sticky");
     await expect(page.locator(".project-story h2")).toHaveCount(0);
   });
 }

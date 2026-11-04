@@ -5,6 +5,8 @@ interface ProjectGalleryProps {
   project: ProjectRecord;
 }
 
+const GALLERY_GROUPS = 4;
+
 export function ProjectGallery({ project }: ProjectGalleryProps) {
   const renderImage = (index: number, className: string) => {
     const image = project.gallery[index];
@@ -24,17 +26,26 @@ export function ProjectGallery({ project }: ProjectGalleryProps) {
     );
   };
 
+  const renderGroup = (group: number) => {
+    const offset = group * 5;
+    return (
+      <div className={styles.group} key={`gallery-group-${group}`}>
+        {renderImage(offset % 5, styles.full)}
+        <div className={`project-gallery__sticky-block ${styles.stickyBlock}`}>
+          <div className={`project-gallery__column ${styles.column}`}>
+            {renderImage((offset + 1) % 5, styles.half)}
+            {renderImage((offset + 2) % 5, styles.half)}
+          </div>
+          {renderImage((offset + 3) % 5, `project-gallery__sticky ${styles.sticky}`)}
+        </div>
+        {renderImage((offset + 4) % 5, styles.full)}
+      </div>
+    );
+  };
+
   return (
     <section className={`project-gallery ${styles.gallery}`}>
-      {renderImage(0, styles.full)}
-      <div className={`project-gallery__sticky-block ${styles.stickyBlock}`}>
-        <div className={`project-gallery__column ${styles.column}`}>
-          {renderImage(1, styles.half)}
-          {renderImage(2, styles.half)}
-        </div>
-        {renderImage(3, `project-gallery__sticky ${styles.sticky}`)}
-      </div>
-      {renderImage(4, styles.full)}
+      {Array.from({ length: GALLERY_GROUPS }, (_, group) => renderGroup(group))}
     </section>
   );
 }

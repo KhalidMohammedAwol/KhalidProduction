@@ -7,6 +7,7 @@
 - Framer HTML, runtimes, editor code, CMS modules and service-worker asset mappings have been removed; local images and fonts remain.
 - The update tool now reads route attribution from `lib/asset-usage.json`.
 - The page wipe, responsive navigation, parallax, reveals and reduced-motion behavior are implemented without the Framer runtime.
+- Project detail galleries now repeat the five-image layout four times, producing 20 images per work page while preserving each section's sticky/stacked behavior.
 - Automated verification covers all 18 routes in desktop and phone projects, plus navigation history, mobile-menu focus handling, accordions, work previews, the image API and worker retirement.
 - The local React development server is available at `http://localhost:3000`; the image update tool is at `/update-tool`.
 
