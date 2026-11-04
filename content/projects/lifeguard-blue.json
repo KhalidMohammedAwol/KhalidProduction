@@ -14,23 +14,33 @@
   "gallery": [
     {
       "src": "/assets/framerusercontent.com/images/BPQWuLdDriRdMX8br9oCvImInBw.1gjfbmc.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1600
     },
     {
       "src": "/assets/framerusercontent.com/images/PHK4f1u2mFyrrrYMU8gapYAxR5A.04lyrxd.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 2400
     },
     {
       "src": "/assets/framerusercontent.com/images/P2vhRxhhPF0e3V7qRtkohvfyjxc.0lzinqv.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 1920,
+      "height": 2400
     },
     {
       "src": "/assets/framerusercontent.com/images/vjV58zA2etaiVyFdajwhTb0BMJ4.0lzinqv.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 1920,
+      "height": 2400
     },
     {
       "src": "/assets/framerusercontent.com/images/YWnfh0KKJnydXpFe7vl7gskwqaE.1gjfbmc.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1600
     }
   ],
   "next": { "label": "Next project", "slug": "indoor-season" },

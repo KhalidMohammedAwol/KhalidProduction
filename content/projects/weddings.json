@@ -14,23 +14,33 @@
   "gallery": [
     {
       "src": "/assets/framerusercontent.com/images/hgeAjM25yA4BLE3qNsU5AzkQ5E.02ktby2.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1581
     },
     {
       "src": "/assets/framerusercontent.com/images/ufOJji7Tewa14dWrolrZLPi4ylg.1swt244.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 1600,
+      "height": 2400
     },
     {
       "src": "/assets/framerusercontent.com/images/xNc7GvHnr1KdV5O9NZbmOJs.1swt244.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 1600,
+      "height": 2400
     },
     {
       "src": "/assets/framerusercontent.com/images/VshtDKlnBayPtXR7p4tdTn6mE.1swt244.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 1600,
+      "height": 2400
     },
     {
       "src": "/assets/framerusercontent.com/images/JmQItXhQQwvQrBVJP5zClSX60.02ktby2.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1581
     }
   ],
   "next": { "label": "Next project", "slug": "portraits" },

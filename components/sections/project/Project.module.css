@@ -1,0 +1,244 @@
+/* Dimensions and breakpoints from the exported project detail template. */
+.hero.hero {
+  height: 100vh;
+  min-height: 0;
+  color: #edeae3;
+}
+
+.hero .scrim {
+  background: linear-gradient(#0e0e0e1a 0%, #0e0e0e40 60%, #0e0e0ed9 100%);
+}
+
+.hero :global(.parallax-media__image) {
+  inset: 0;
+}
+
+.hero .heroContent {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 0 24px 32px;
+}
+
+.hero .category,
+.hero .meta {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero .title {
+  flex: 3 1 0;
+  min-width: 0;
+}
+
+.hero .title h1 {
+  margin: 0;
+  justify-self: stretch;
+  width: 100%;
+  font-size: 64px;
+  line-height: 0.9;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.hero .meta {
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  text-align: right;
+}
+
+.hero .meta > span {
+  display: block;
+}
+
+.hero .meta .metaClient {
+  display: none;
+}
+
+.story.story {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: start;
+  gap: 24px;
+  padding: 128px 24px;
+  color: #edeae3;
+}
+
+.story > div {
+  max-width: none;
+}
+
+.story .storyLabel {
+  margin: 0;
+  color: #8a8a85;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.story.story > div p {
+  max-width: none;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.gallery.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 24px 64px;
+  overflow: clip;
+}
+
+.gallery .full,
+.gallery .half,
+.gallery .sticky {
+  position: relative;
+  width: 100%;
+  flex: none;
+  overflow: clip;
+}
+
+.gallery .full {
+  height: 90vh;
+}
+
+.gallery .half,
+.gallery .sticky {
+  height: 60vh;
+}
+
+.gallery .stickyBlock {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+}
+
+.gallery .column {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gallery .sticky {
+  position: sticky;
+  top: 64px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: none;
+}
+
+.gallery.gallery :hover > img {
+  transform: none;
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .hero .heroContent {
+    padding-inline: 20px;
+  }
+
+  .hero .title h1 {
+    font-size: 48px;
+  }
+
+  .story.story {
+    padding: 96px 20px;
+  }
+
+  .story.story > div p {
+    font-size: 18px;
+  }
+
+  .gallery.gallery {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .hero .heroContent {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .hero .category,
+  .hero .title,
+  .hero .meta {
+    flex: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .hero .meta .metaClient {
+    display: block;
+  }
+
+  .story.story {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .hero .heroContent {
+    padding-inline: 16px;
+  }
+
+  .hero .title h1 {
+    font-size: 40px;
+  }
+
+  .story.story {
+    padding: 64px 16px;
+  }
+
+  .story.story > div p {
+    font-size: 17px;
+  }
+
+  .gallery.gallery {
+    padding-inline: 16px;
+  }
+
+  .gallery .stickyBlock {
+    flex-direction: column;
+  }
+
+  .gallery .column,
+  .gallery .sticky {
+    flex: none;
+    width: 100%;
+  }
+
+  .gallery .full,
+  .gallery .half,
+  .gallery .sticky {
+    height: auto;
+  }
+
+  .gallery .sticky {
+    position: relative;
+    top: auto;
+  }
+
+  .gallery img {
+    height: auto;
+  }
+}

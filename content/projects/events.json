@@ -14,23 +14,33 @@
   "gallery": [
     {
       "src": "/assets/framerusercontent.com/images/ypGN2yJ0qL9XtrzYUILxZ8ktMV4.0sy9w5i.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1800
     },
     {
       "src": "/assets/framerusercontent.com/images/fSLHizWnNUGOZHkIcKWzUqjchDY.0v66ppa.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1808
     },
     {
       "src": "/assets/framerusercontent.com/images/Cb476Tjqi5MTSV2FcaB3fENZ5M.0v66ppa.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1808
     },
     {
       "src": "/assets/framerusercontent.com/images/R8wCL9CvEBdFxgEGt30kIZmW7A.0v66ppa.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1808
     },
     {
       "src": "/assets/framerusercontent.com/images/bftudZ94p59B7Qi9chyjz9YITY.0v66ppa.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1808
     }
   ],
   "next": { "label": "Next project", "slug": "lifeguard-blue" },

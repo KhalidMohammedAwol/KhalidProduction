@@ -14,23 +14,33 @@
   "gallery": [
     {
       "src": "/assets/framerusercontent.com/images/rBNhOzJpNnxpXcJsjFxwKtqOjtQ.0kfh0eo.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2048,
+      "height": 1037
     },
     {
       "src": "/assets/framerusercontent.com/images/NLhmthMWiS1CZnLK6iBGUTwD14.1gjfbmc.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1600
     },
     {
       "src": "/assets/framerusercontent.com/images/7du2jiCOA9MMdKbd2ycomTrdaGk.1ybr1wv.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 4800,
+      "height": 3601
     },
     {
       "src": "/assets/framerusercontent.com/images/AMQ4RG2FBR1Avy25zNV5ta3Z5g.1gjfbmc.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1600
     },
     {
       "src": "/assets/framerusercontent.com/images/JogSk7FSPyzIlgeIQzS9Lwm0ylM.1hider4.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 4800,
+      "height": 3200
     }
   ],
   "next": { "label": "Next project", "slug": "weddings" },

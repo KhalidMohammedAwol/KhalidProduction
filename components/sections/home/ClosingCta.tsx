@@ -12,10 +12,8 @@ export function ClosingCta({ content }: ClosingCtaProps) {
       <Reveal>
         <h2 className="display">{content.title}</h2>
       </Reveal>
-      <div className="closing-cta__foot">
-        <Button {...content.cta} />
-        <span className="mono">{content.place}</span>
-      </div>
+      <Button {...content.cta} />
+      <span className="mono closing-cta__place">{content.place}</span>
     </section>
   );
 }

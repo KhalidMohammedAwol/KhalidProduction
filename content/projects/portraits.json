@@ -14,23 +14,33 @@
   "gallery": [
     {
       "src": "/assets/framerusercontent.com/images/q8bYHb5TLDGcVCbos4LNNxDUFww.1gjfbmc.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1600
     },
     {
       "src": "/assets/framerusercontent.com/images/DvwCPLER5rLmzTeXm6EuDdfCo.0v66ppa.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1808
     },
     {
       "src": "/assets/framerusercontent.com/images/GOE1gKPNKSZTUIdJSLMiLyovo.0v66ppa.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1808
     },
     {
       "src": "/assets/framerusercontent.com/images/z5aBuLLCpCj2HwNTW1tLjgAsw.1qbx0kz.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 1999,
+      "height": 2400
     },
     {
       "src": "/assets/framerusercontent.com/images/GAMG5FdVmDFxea54002vmWs4co.1gjfbmc.jpg",
-      "alt": ""
+      "alt": "",
+      "width": 2400,
+      "height": 1600
     }
   ],
   "next": { "label": "Next project", "slug": "events" },

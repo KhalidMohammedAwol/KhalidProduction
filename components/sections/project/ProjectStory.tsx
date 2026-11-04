@@ -1,4 +1,5 @@
 import type { ProjectRecord } from "../../../content/types";
+import styles from "./Project.module.css";
 
 interface ProjectStoryProps {
   project: ProjectRecord;
@@ -6,10 +7,9 @@ interface ProjectStoryProps {
 
 export function ProjectStory({ project }: ProjectStoryProps) {
   return (
-    <section className="project-story content-pad">
-      <p className="eyebrow mono">[ The story ]</p>
+    <section className={`project-story ${styles.story}`}>
+      <p className={`mono ${styles.storyLabel}`}>[ The story ]</p>
       <div>
-        <h2 className="display">{project.client}</h2>
         <p>{project.description}</p>
       </div>
     </section>

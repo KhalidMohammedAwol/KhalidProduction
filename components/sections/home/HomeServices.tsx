@@ -9,11 +9,11 @@ interface HomeServicesProps {
 export function HomeServices({ content }: HomeServicesProps) {
   return (
     <section className="services">
-      <div className="services__head content-pad">
+      <div className="services__head">
         <h2 className="display">{content.heading}</h2>
         <p>{content.intro}</p>
       </div>
-      <div className="services__labels mono content-pad" aria-hidden="true">
+      <div className="services__labels mono" aria-hidden="true">
         <span>Date</span>
         <span>Service</span>
         <span>Details</span>
@@ -22,13 +22,16 @@ export function HomeServices({ content }: HomeServicesProps) {
       <div className="services__list">
         {content.items.map((item) => (
           <Link key={item.title} href={item.href} className="service-row">
+            <div className="service-row__background" aria-hidden="true">
+              <img src={item.image.src} alt="" />
+              <div className="service-row__scrim" />
+            </div>
             <span className="mono">{item.dateLabel}</span>
             <h3 className="display">{item.title}</h3>
             <p>{item.excerpt}</p>
             <span className="service-row__arrow">
               <Arrow direction="right" />
             </span>
-            <img src={item.image.src} alt="" className="service-row__preview" />
           </Link>
         ))}
       </div>

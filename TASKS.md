@@ -3,5 +3,7 @@
 Prioritized remaining work.
 
 1. React migration implementation — DONE on `migration`.
-2. Lint, production build and 50-case responsive browser suite — DONE.
-3. Review and merge/deploy the `migration` branch.
+2. Initial migration smoke checks — DONE; these did not establish visual parity.
+3. Correct page wipe, project sticky galleries, home cards/scroll text and associated layouts — implemented locally; see `PROGRESS.md`.
+4. Remaining source parity: services/closing sections, hover canvas, shared parallax, project hero timing and next-project styling — DONE.
+5. Commit the verified parity fixes, then review for merge/deploy.
