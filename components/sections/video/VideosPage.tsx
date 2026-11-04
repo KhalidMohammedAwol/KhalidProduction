@@ -67,6 +67,11 @@ export function VideosPage({
     return () => observer.disconnect();
   }, [remaining]);
 
+  useEffect(() => {
+    if (!motionEnabled || !featured) return;
+    setActiveFilmId((current) => current ?? featured.id);
+  }, [motionEnabled, featured]);
+
   if (!featured) return null;
 
   const previewSlotIds = previewsPaused

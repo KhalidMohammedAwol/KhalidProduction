@@ -1,7 +1,23 @@
 {
-  "enabled": false,
-  "libraryId": "",
-  "deliveryOrigin": "",
-  "featuredId": "",
-  "films": []
+  "enabled": true,
+  "libraryId": "798866",
+  "deliveryOrigin": "https://vz-3e0276ce-d96.b-cdn.net",
+  "featuredId": "reel 1",
+  "films": [{
+      "id": "reel 1",
+      "videoId": "1085d4e1-2c50-42fe-bc92-72c14d511eda",
+      "title": "reel 1",
+      "description": "Test video",
+      "durationSeconds": 23,
+      "width": 1920,
+      "height": 1080,
+      "poster": {
+        "src": "https://vz-3e0276ce-d96.b-cdn.net/1085d4e1-2c50-42fe-bc92-72c14d511eda/thumbnail.jpg",
+        "alt": ""
+      },
+      "preview": {
+        "mp4": "https://vz-3e0276ce-d96.b-cdn.net/1085d4e1-2c50-42fe-bc92-72c14d511eda/preview_hq.mp4",
+        "webm": "https://vz-3e0276ce-d96.b-cdn.net/1085d4e1-2c50-42fe-bc92-72c14d511eda/preview_hq.webm"
+      }
+    }]
 }
