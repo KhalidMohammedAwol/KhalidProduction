@@ -69,7 +69,7 @@ export function HeroVideo({ loop }: HeroVideoProps) {
     video?.play().catch(() => setAutoplayBlocked(true));
   };
 
-  const showPlayControl = mountVideo && !failed;
+  const showPlayControl = !failed;
 
   return (
     <div className={styles.wrap}>

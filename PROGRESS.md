@@ -153,9 +153,3 @@ preview assets and an optional short hero reel. See
 [integration guide](docs/bunny-stream-guide.md) and
 [asset inventory](plans/bunny-stream-assets.md). The shared photo gallery was
 not repurposed for video playback.
-
-## Update tool React audit and planned content editor
-
-Read-only image API check returned HTTP200 and62 groups. Current replacement still overwrites shared physical files globally; page attribution is approximate. The20 displayed gallery cards currently repeat five stored images four times, so independent card editing requires stable materialized slots first. No replacement/rebuild was executed during this audit.
-
-See [React content editor implementation plan](plans/update-tool-react-content-editor.md) for the audit, page/section content discovery, immutable assets, per-placement replacement, optional explicit linked groups, text overrides/shared-source edits, future Bunny video integration, task packets U0–U9 and mandatory regression tests. This is planned work, not an implemented editor.
