@@ -26,6 +26,34 @@ test("videos route matches the configured Bunny state", async ({ page }) => {
   }
 });
 
+test("film cards open a fullscreen player with next and previous controls", async ({
+  page,
+}) => {
+  test.skip(!videoEnabled, "Bunny videos are disabled in content/videos.json");
+
+  const nonFeatured = videoJson.films.find(
+    (film) => film.id !== videoJson.featuredId,
+  );
+  if (!nonFeatured) return;
+
+  await page.goto("/work/videos", { waitUntil: "networkidle" });
+  const card = page.getByRole("button", { name: `Play ${nonFeatured.title}` });
+  await card.scrollIntoViewIfNeeded();
+  await card.click();
+
+  const dialog = page.getByRole("dialog", { name: /Video viewer/ });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("iframe")).toBeAttached();
+
+  const next = page.getByRole("button", { name: "Next video" });
+  const previous = page.getByRole("button", { name: "Previous video" });
+  await expect(next).toBeVisible();
+  await expect(previous).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
 test("other project routes are unaffected by the video config", async ({ page }) => {
   await page.goto("/work/weddings", { waitUntil: "networkidle" });
 

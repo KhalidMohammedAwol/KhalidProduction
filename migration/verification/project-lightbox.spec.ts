@@ -27,7 +27,7 @@ test("gallery images open fullscreen with next and previous controls", async ({ 
 
 test("gallery keyboard arrows navigate and reduced motion still opens", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/work/videos", { waitUntil: "networkidle" });
+  await page.goto("/work/weddings", { waitUntil: "networkidle" });
 
   const firstImageButton = page.getByRole("button", {
     name: "Open image 1 of 20",

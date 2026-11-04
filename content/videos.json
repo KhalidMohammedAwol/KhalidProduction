@@ -16,8 +16,28 @@
         "alt": ""
       },
       "preview": {
-        "mp4": "https://vz-3e0276ce-d96.b-cdn.net/1085d4e1-2c50-42fe-bc92-72c14d511eda/preview_hq.mp4",
-        "webm": "https://vz-3e0276ce-d96.b-cdn.net/1085d4e1-2c50-42fe-bc92-72c14d511eda/preview_hq.webm"
+        "mp4": "https://vz-3e0276ce-d96.b-cdn.net/1085d4e1-2c50-42fe-bc92-72c14d511eda/play_1080p.mp4",
+        "webm": "https://vz-3e0276ce-d96.b-cdn.net/1085d4e1-2c50-42fe-bc92-72c14d511eda/preview.webp?v=1793761285"
       }
-    }]
+    },
+    {
+      "id": "Bezi Vid",
+      "videoId": "d32e91cb-f7fe-4508-a642-59022565df5a",
+      "title": "Bezi Vid",
+      "description": "Another test video",
+      "durationSeconds": 30,
+      "width": 1920,
+      "height": 1080,
+      "poster": {
+        "src": "https://vz-3e0276ce-d96.b-cdn.net/d32e91cb-f7fe-4508-a642-59022565df5a/thumbnail.jpg",
+        "alt": ""
+      },
+      "preview": {
+        "mp4": "https://vz-3e0276ce-d96.b-cdn.net/d32e91cb-f7fe-4508-a642-59022565df5a/play_1080p.mp4",
+        "webm": "https://vz-3e0276ce-d96.b-cdn.net/d32e91cb-f7fe-4508-a642-59022565df5a/preview.webp?v=1793761213"
+      }
+    }
+
+
+  ]
 }

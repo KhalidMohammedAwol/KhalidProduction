@@ -153,3 +153,16 @@ preview assets and an optional short hero reel. See
 [integration guide](docs/bunny-stream-guide.md) and
 [asset inventory](plans/bunny-stream-assets.md). The shared photo gallery was
 not repurposed for video playback.
+
+## Bunny film lightbox — implemented
+
+Film cards on `/work/videos` now open a fullscreen viewer instead of swapping
+the card for an inline player. The viewer autoplays the selected Bunny film and
+provides close, previous, next, Escape, and arrow-key navigation, matching the
+photo lightbox. Featured-film autoplay at the top of the page is unchanged.
+
+Delivered: `components/video/VideoLightbox.tsx` and its CSS module, updated
+`components/sections/video/VideosPage.tsx`, and updated Playwright coverage in
+`migration/verification/bunny-stream.spec.ts` /
+`migration/verification/project-lightbox.spec.ts`. Verified with `npx tsc
+--noEmit`, `npm run lint`, and the Bunny + project-lightbox Playwright specs.

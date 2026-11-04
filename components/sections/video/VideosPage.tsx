@@ -9,6 +9,7 @@ import {
 } from "../../../lib/video-content";
 import { BunnyPlayer } from "../../video/BunnyPlayer";
 import { VideoPreview } from "../../video/VideoPreview";
+import { VideoLightbox } from "../../video/VideoLightbox";
 import { useVideoPolicy } from "../../video/useVideoPolicy";
 import { NextProject } from "../project/NextProject";
 import styles from "./VideosPage.module.css";
@@ -26,6 +27,7 @@ export function VideosPage({
 }: VideosPageProps) {
   const { motionEnabled } = useVideoPolicy();
   const featured = getFeaturedFilm(collection);
+  const films = collection.films;
   const remaining = useMemo(
     () => getRemainingFilms(collection),
     [collection],
@@ -33,6 +35,7 @@ export function VideosPage({
   const cardRefs = useRef<Map<string, HTMLDivElement | null>>(new Map());
 
   const [activeFilmId, setActiveFilmId] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [previewsPaused, setPreviewsPaused] = useState(false);
   const [visibleOrder, setVisibleOrder] = useState<string[]>([]);
 
@@ -79,6 +82,10 @@ export function VideosPage({
     : visibleOrder.filter((id) => id !== activeFilmId).slice(0, 2);
 
   const activate = (id: string) => setActiveFilmId(id);
+  const openLightbox = (id: string) => {
+    const filmIndex = films.findIndex((film) => film.id === id);
+    if (filmIndex !== -1) setLightboxIndex(filmIndex);
+  };
 
   return (
     <section className={styles.page}>
@@ -143,26 +150,39 @@ export function VideosPage({
               cardRefs.current.set(film.id, node);
             }}
           >
-            {activeFilmId === film.id ? (
-              <BunnyPlayer
-                film={film}
-                libraryId={collection.libraryId}
-                mode="activated"
-              />
-            ) : (
-              <VideoPreview
-                film={film}
-                motionEnabled={motionEnabled}
-                active={previewSlotIds.includes(film.id)}
-                onActivate={() => activate(film.id)}
-              />
-            )}
+            <VideoPreview
+              film={film}
+              motionEnabled={motionEnabled}
+              active={previewSlotIds.includes(film.id)}
+              onActivate={() => openLightbox(film.id)}
+            />
           </div>
         ))}
       </div>
 
       {nextProject ? (
         <NextProject label={nextLabel} project={nextProject} />
+      ) : null}
+
+      {lightboxIndex !== null ? (
+        <VideoLightbox
+          films={films}
+          index={lightboxIndex}
+          libraryId={collection.libraryId}
+          onClose={() => setLightboxIndex(null)}
+          onPrevious={() =>
+            setLightboxIndex((current) =>
+              current === null
+                ? current
+                : (current - 1 + films.length) % films.length,
+            )
+          }
+          onNext={() =>
+            setLightboxIndex((current) =>
+              current === null ? current : (current + 1) % films.length,
+            )
+          }
+        />
       ) : null}
     </section>
   );

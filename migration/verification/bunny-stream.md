@@ -1,8 +1,8 @@
 # Bunny Stream integration verification
 
-Status: **code-complete, not production-verified**. The site ships with the
-Bunny collection disabled (`content/videos.json` has `enabled: false`), so every
-existing route behaves exactly as before until the owner supplies real assets.
+Status: **code-complete with a sample collection enabled**. `content/videos.json`
+now contains the owner's sample films, so `/work/videos` renders the Bunny
+experience while other routes keep their existing behavior.
 
 ## What was implemented
 
@@ -19,19 +19,22 @@ existing route behaves exactly as before until the owner supplies real assets.
 - `components/video/BunnyPlayer.tsx` / `player-api.ts` — Bunny player.js
   adapter with lazy loading, readiness/play events, 10s timeout, Retry, and
   cleanup.
+- `components/video/VideoLightbox.tsx` — fullscreen player with close,
+  previous, next, Escape, and arrow-key navigation.
 - `components/video/HeroVideo.tsx` — optional homepage loop with a labeled
   Pause/Play control and autoplay-denied fallback.
 - `components/sections/video/VideosPage.tsx` — featured film at top, preview
-  cards below, at-most-one full player, capped previews, and next-project link.
+  cards below that open the fullscreen lightbox, capped previews, and
+  next-project link.
 - `app/(site)/work/[slug]/page.tsx` — branches only for `/work/videos` when a
   validated enabled collection exists.
 
 ## Automated coverage
 
-`bunny-stream.spec.ts` currently asserts the disabled-config fallbacks: the
-Videos route still renders its 20-image photography gallery with no iframe,
-other project routes are untouched, and the homepage keeps its photo hero with
-no video element. These run as part of the existing Playwright suite.
+`bunny-stream.spec.ts` asserts the enabled/disabled route behavior, that film
+cards open the fullscreen player with next and previous controls, that other
+project routes are untouched, and that the homepage keeps its photo hero. These
+run as part of the existing Playwright suite.
 
 ## Live acceptance (requires real assets)
 
@@ -41,10 +44,11 @@ no video element. These run as part of the existing Playwright suite.
 3. Restart/rebuild and manually verify on real hardware:
    - Featured film: poster first, muted autoplay attempt, controls reachable,
      sound opt-in works.
-   - Other films: still posters until click; moving previews appear near the
-     viewport (max two), pause offscreen/on tab hide, and fall back to posters
-     on 404/decode failure.
-   - Switching films leaves at most one full player and no lingering audio.
+   - Other films: moving posters appear near the viewport (max two) and pause
+     offscreen/on tab hide; clicking opens the fullscreen player. Previews fall
+     back to posters on 404/decode failure.
+   - Switching films in the lightbox remounts the player cleanly with no
+     lingering audio.
    - Reduced motion / data saving shows posters and requires user activation.
    - Homepage loop: no layout shift, Pause/Play is keyboard operable, autoplay
      denial and decode failure keep the poster.
