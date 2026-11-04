@@ -1,6 +1,7 @@
 import type { ContactContent } from "../../../content/types";
 import { Reveal } from "../../motion/Reveal";
 import { TextLink } from "../../ui/TextLink";
+import { ContactForm } from "./ContactForm";
 
 interface ContactSectionProps {
   content: ContactContent;
@@ -33,6 +34,9 @@ export function ContactSection({ content }: ContactSectionProps) {
           <p className="mono">{content.directLabel}</p>
           <TextLink {...content.email} />
         </div>
+      </div>
+      <div className="contact-page__form content-pad">
+        <ContactForm />
       </div>
     </section>
   );

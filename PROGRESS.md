@@ -9,6 +9,8 @@
 - The page wipe, responsive navigation, parallax, reveals and reduced-motion behavior are implemented without the Framer runtime.
 - Project detail galleries now repeat the five-image layout four times, producing 20 images per work page while preserving each section's sticky/stacked behavior.
 - Each project gallery image is now a button that opens a fullscreen lightbox with close, previous, next, Escape and arrow-key controls; the original gallery layout remains unchanged.
+- `/update-tool` is now a React content editor: it lists authored JSON content by page/section, edits text fields with per-placement overrides or shared-source edits, and edits each project gallery's 20 independent image slots via immutable uploads. Legacy global image replacement and in-app rebuilds are retired.
+- Editor writes are revision-checked, journaled, and disabled outside local development; per-placement image resolution and hardcoded UI copy extraction (`content/ui.json`) are wired into public rendering.
 - Automated verification covers all 18 routes in desktop and phone projects, plus navigation history, mobile-menu focus handling, accordions, work previews, the image API and worker retirement.
 - The local React development server is available at `http://localhost:3000`; the image update tool is at `/update-tool`.
 

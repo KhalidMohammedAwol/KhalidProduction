@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import type { AboutContent } from "../../../content/types";
+import { ui } from "../../../lib/ui";
 
 interface CommissionAccordionProps {
   content: AboutContent["commissions"];
@@ -50,7 +51,7 @@ export function CommissionAccordion({ content }: CommissionAccordionProps) {
                   >
                     <div>
                       <p>{item.description}</p>
-                      <p className="mono">[ Deliverables ]</p>
+                      <p className="mono">{ui.commissionAccordion.deliverablesLabel}</p>
                       <ul>
                         {item.deliverables.map((deliverable) => (
                           <li key={deliverable}>{deliverable}</li>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { HomeContent } from "../../../content/types";
+import { ui } from "../../../lib/ui";
 import { Arrow } from "../../ui/Arrow";
 
 interface HomeServicesProps {
@@ -14,10 +15,10 @@ export function HomeServices({ content }: HomeServicesProps) {
         <p>{content.intro}</p>
       </div>
       <div className="services__labels mono" aria-hidden="true">
-        <span>Date</span>
-        <span>Service</span>
-        <span>Details</span>
-        <span>Open</span>
+        <span>{ui.homeServices.labels.date}</span>
+        <span>{ui.homeServices.labels.service}</span>
+        <span>{ui.homeServices.labels.details}</span>
+        <span>{ui.homeServices.labels.open}</span>
       </div>
       <div className="services__list">
         {content.items.map((item) => (

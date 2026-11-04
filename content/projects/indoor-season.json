@@ -1,6 +1,6 @@
 {
   "slug": "indoor-season",
-  "title": "Indoor Season",
+  "title": "Outdoor Season ",
   "year": "2025",
   "category": "Campaign",
   "client": "Dry Creek Outerwear",
@@ -43,7 +43,10 @@
       "height": 1273
     }
   ],
-  "next": { "label": "Previous project", "slug": "lifeguard-blue" },
+  "next": {
+    "label": "Previous project",
+    "slug": "lifeguard-blue"
+  },
   "seo": {
     "title": "Indoor Season — Cole Navarro",
     "description": "Dry Creek’s winter coats shot indoors in warm lamp light.",

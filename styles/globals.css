@@ -1707,6 +1707,81 @@ button:focus-visible {
   gap: 9px;
 }
 
+.contact-page__form {
+  padding-bottom: 110px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 22px;
+  max-width: 720px;
+}
+
+.contact-form__heading {
+  margin: 0 0 4px;
+  font-size: clamp(28px, 3vw, 44px);
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.contact-form__field {
+  display: grid;
+  gap: 8px;
+}
+
+.contact-form__field > span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font: inherit;
+  padding: 12px 14px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-color: currentColor;
+}
+
+.contact-form__submit {
+  justify-self: start;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contact-form__status {
+  margin: 0;
+  font-size: 13px;
+}
+
+.contact-form__status--ok {
+  color: #7ee787;
+}
+
+.contact-form__status--error {
+  color: #ff8a80;
+}
+
 .not-found {
   display: grid;
   min-height: 100vh;
@@ -2317,6 +2392,10 @@ button:focus-visible {
   .contact-page__intro p:last-child {
     margin-top: 20px;
     font-size: 20px;
+  }
+
+  .contact-form__row {
+    grid-template-columns: 1fr;
   }
 }
 

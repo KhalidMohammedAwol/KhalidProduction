@@ -23,38 +23,39 @@ import type {
   ProjectRecord,
   SiteContent,
 } from "../content/types";
+import { applyDocumentOverrides } from "./editor/text-resolver";
 
-export const site = siteJson as SiteContent;
-export const home = homeJson as HomeContent;
-export const about = aboutJson as AboutContent;
-export const contact = contactJson as ContactContent;
+export const site = applyDocumentOverrides(siteJson as SiteContent, "site");
+export const home = applyDocumentOverrides(homeJson as HomeContent, "home");
+export const about = applyDocumentOverrides(aboutJson as AboutContent, "about");
+export const contact = applyDocumentOverrides(contactJson as ContactContent, "contact");
 
 export const projects = [
-  videosJson,
-  weddingsJson,
-  portraitsJson,
-  eventsJson,
-  indoorSeasonJson,
-  lifeguardBlueJson,
+  applyDocumentOverrides(videosJson, "project.videos"),
+  applyDocumentOverrides(weddingsJson, "project.weddings"),
+  applyDocumentOverrides(portraitsJson, "project.portraits"),
+  applyDocumentOverrides(eventsJson, "project.events"),
+  applyDocumentOverrides(indoorSeasonJson, "project.indoor-season"),
+  applyDocumentOverrides(lifeguardBlueJson, "project.lifeguard-blue"),
 ] as ProjectRecord[];
 
 export const workProjects = [
-  videosJson,
-  weddingsJson,
-  indoorSeasonJson,
-  portraitsJson,
-  eventsJson,
-  lifeguardBlueJson,
+  applyDocumentOverrides(videosJson, "project.videos"),
+  applyDocumentOverrides(weddingsJson, "project.weddings"),
+  applyDocumentOverrides(indoorSeasonJson, "project.indoor-season"),
+  applyDocumentOverrides(portraitsJson, "project.portraits"),
+  applyDocumentOverrides(eventsJson, "project.events"),
+  applyDocumentOverrides(lifeguardBlueJson, "project.lifeguard-blue"),
 ] as ProjectRecord[];
 
 export const posts = [
-  oneColourOneGestureJson,
-  tailoringInTallGrassJson,
-  packingLightJson,
-  whatAFaceHoldsJson,
-  colourAtHighNoonJson,
-  warmLampsColdCoatsJson,
-  twoWhiteDaysJson,
+  applyDocumentOverrides(oneColourOneGestureJson, "post.one-colour-one-gesture"),
+  applyDocumentOverrides(tailoringInTallGrassJson, "post.tailoring-in-tall-grass"),
+  applyDocumentOverrides(packingLightJson, "post.packing-light"),
+  applyDocumentOverrides(whatAFaceHoldsJson, "post.what-a-face-holds"),
+  applyDocumentOverrides(colourAtHighNoonJson, "post.colour-at-high-noon"),
+  applyDocumentOverrides(warmLampsColdCoatsJson, "post.warm-lamps-cold-coats"),
+  applyDocumentOverrides(twoWhiteDaysJson, "post.two-white-days"),
 ] as PostRecord[];
 
 export function getProject(slug: string): ProjectRecord | undefined {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PostRecord } from "../../content/types";
+import { ui } from "../../lib/ui";
 import { Media } from "../ui/Media";
 
 interface PostCardProps {
@@ -26,7 +27,7 @@ export function PostCard({ post, featured = false }: PostCardProps) {
       <div className="post-card__media">
         <Media {...post.cover} />
       </div>
-      <span className="post-card__read mono">[ Read ]</span>
+      <span className="post-card__read mono">{ui.postCard.readLabel}</span>
     </Link>
   );
 }

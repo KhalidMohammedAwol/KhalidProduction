@@ -1,4 +1,5 @@
 import type { AboutContent } from "../../../content/types";
+import { ui } from "../../../lib/ui";
 import { Reveal } from "../../motion/Reveal";
 import { Button } from "../../ui/Button";
 
@@ -21,7 +22,7 @@ export function AboutNumbers({ content }: AboutNumbersProps) {
             <article className="number-card">
               <header className="mono">
                 <span>{card.index}</span>
-                <span>Setting</span>
+                <span>{ui.aboutNumbers.settingLabel}</span>
               </header>
               <div className="number-card__art">
                 {card.art && <img src={card.art.src} alt={card.art.alt} />}

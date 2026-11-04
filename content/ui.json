@@ -1,0 +1,68 @@
+{
+  "navigation": {
+    "brandAria": "College Productions home",
+    "primaryAria": "Primary navigation",
+    "mobileAria": "Mobile navigation",
+    "menuLabel": "Menu",
+    "closeLabel": "Close"
+  },
+  "footer": {
+    "linksAria": "Footer links"
+  },
+  "notFound": {
+    "kicker": "[ 404 ]",
+    "title": "Nothing here.",
+    "body": "The frame you were looking for is not in this edit.",
+    "homeLabel": "Back home"
+  },
+  "projectStory": {
+    "label": "[ The story ]"
+  },
+  "articleHero": {
+    "journalLabel": "[ Journal ]"
+  },
+  "relatedPosts": {
+    "label": "[ More notes ]"
+  },
+  "postCard": {
+    "readLabel": "[ Read ]"
+  },
+  "aboutNumbers": {
+    "settingLabel": "Setting"
+  },
+  "commissionAccordion": {
+    "deliverablesLabel": "[ Deliverables ]"
+  },
+  "homeServices": {
+    "labels": {
+      "date": "Date",
+      "service": "Service",
+      "details": "Details",
+      "open": "Open"
+    }
+  },
+  "gallery": {
+    "openAria": "Open image {number} of {count}",
+    "viewerAria": "Image viewer",
+    "closeViewerAria": "Close image viewer",
+    "closeAria": "Close",
+    "previousAria": "Previous image",
+    "nextAria": "Next image"
+  },
+  "workIndex": {
+    "srTitle": "Work",
+    "selectedLabel": "[ Selected projects ]"
+  },
+  "contactForm": {
+    "heading": "Tell me about your project",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell me about the project, the place and the people.",
+    "submitLabel": "Send",
+    "sendingLabel": "Sending…",
+    "success": "Thanks — your message is on its way.",
+    "stored": "Thanks — your message was saved, but email delivery is not configured yet.",
+    "error": "Something went wrong. Please try again."
+  }
+}

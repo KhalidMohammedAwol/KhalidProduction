@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "../../content/types";
+import { ui } from "../../lib/ui";
 import { Arrow } from "../ui/Arrow";
 
 interface NavbarProps {
@@ -62,10 +63,10 @@ export function Navbar({ content }: NavbarProps) {
   return (
     <>
       <header className={`navbar ${hidden ? "navbar--hidden" : ""}`} data-open={open}>
-        <Link className="navbar__brand display" href="/" aria-label="College Productions home">
+        <Link className="navbar__brand display" href="/" aria-label={ui.navigation.brandAria}>
           {content.brand}
         </Link>
-        <nav className="navbar__links" aria-label="Primary navigation">
+        <nav className="navbar__links" aria-label={ui.navigation.primaryAria}>
           {content.navigation.map((item) => (
             <Link
               key={item.href}
@@ -91,7 +92,7 @@ export function Navbar({ content }: NavbarProps) {
           aria-controls="mobile-menu"
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? "Close" : "Menu"}
+          {open ? ui.navigation.closeLabel : ui.navigation.menuLabel}
         </button>
       </header>
 
@@ -105,7 +106,7 @@ export function Navbar({ content }: NavbarProps) {
           <span>{content.menu.kicker}</span>
           <span>{content.menu.place}</span>
         </div>
-        <nav className="mobile-menu__nav" aria-label="Mobile navigation">
+        <nav className="mobile-menu__nav" aria-label={ui.navigation.mobileAria}>
           {content.navigation.map((item, index) => (
             <Link key={item.href} href={item.href} tabIndex={open ? 0 : -1}>
               <span className="mono">0{index + 1}</span>

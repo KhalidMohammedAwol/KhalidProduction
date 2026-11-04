@@ -1,4 +1,5 @@
 import type { PostRecord } from "../../../content/types";
+import { ui } from "../../../lib/ui";
 import { Media } from "../../ui/Media";
 
 interface ArticleHeroProps {
@@ -9,7 +10,7 @@ export function ArticleHero({ post }: ArticleHeroProps) {
   return (
     <section className="article-hero content-pad">
       <div className="article-hero__meta mono">
-        <p>[ Journal ]</p>
+        <p>{ui.articleHero.journalLabel}</p>
         <p>{post.dateLong}</p>
         <p>▪</p>
         <p>{post.category}</p>

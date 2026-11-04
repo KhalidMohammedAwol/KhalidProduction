@@ -25,5 +25,9 @@ yarn-error.log*
 .env.local
 .env.*.local
 
+# local editor runtime state and form submissions
+content/.editor/
+content/.contact-submissions/
+
 # typescript
 *.tsbuildinfo
