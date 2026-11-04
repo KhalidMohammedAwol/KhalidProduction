@@ -4,8 +4,13 @@ import { NextProject } from "../../../../components/sections/project/NextProject
 import { ProjectGallery } from "../../../../components/sections/project/ProjectGallery";
 import { ProjectHero } from "../../../../components/sections/project/ProjectHero";
 import { ProjectStory } from "../../../../components/sections/project/ProjectStory";
+import { VideosPage } from "../../../../components/sections/video/VideosPage";
 import { getNextProject, getProject, projects } from "../../../../lib/content";
 import { createMetadata } from "../../../../lib/metadata";
+import {
+  isEnabledCollection,
+  videoCollection,
+} from "../../../../lib/video-content";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -27,6 +32,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = getProject(slug);
   if (!project) notFound();
   const nextProject = getNextProject(project);
+
+  if (slug === "videos" && isEnabledCollection(videoCollection)) {
+    return (
+      <VideosPage
+        collection={videoCollection}
+        nextProject={nextProject}
+        nextLabel={project.next.label}
+      />
+    );
+  }
 
   return (
     <>

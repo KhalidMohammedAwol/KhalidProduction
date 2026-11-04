@@ -136,6 +136,26 @@ Acceptance: all six project pages keep the current hero/story/gallery geometry a
 5. Remaining verification gaps: compare the page wipe in a frame-by-frame capture against the original animated source where available, and test scrolling/touch on real phone hardware. Browser emulation is not hardware validation. Unsupported View Transition browsers should retain usable navigation.
 6. Temporary evidence under `/tmp/home-parity` and `/tmp/project-parity` may disappear. Keep durable measurement summaries and reproduction instructions in `migration/verification/`; do not treat temporary captures as permanent baselines. Update this file with actual results and remaining limitations before marking parity complete.
 
-## Planned Bunny Stream integration
+## Bunny Stream integration — implemented (disabled by default)
 
-Implementation has not started. See [Bunny Stream implementation plan](plans/bunny-stream-implementation.md) for scoped agent packets B0–B6, dependencies/effort, typed content contracts, featured autoplay policy, moving previews, optional homepage loop, loading budgets, regression checks and independent rollback flags. Actual Bunny library/video IDs, verified preview assets and a short hero reel are required before live validation. Preserve the current parity fixes; do not repurpose the shared photo gallery for video playback.
+The B0–B5 implementation packets are complete and type/lint clean. The
+collection is disabled in `content/videos.json`, so every existing route keeps
+its current behavior until real Bunny assets are supplied.
+
+Delivered: `content/video-types.ts`, `content/videos.json`, `lib/video-content.ts`,
+`lib/bunny-stream.ts`, the `components/video/*` preview/player/policy/hero
+components, `components/sections/video/VideosPage.tsx`, the `/work/videos`
+branch in `app/(site)/work/[slug]/page.tsx`, and regression coverage in
+`migration/verification/bunny-stream.spec.ts` / `bunny-stream.md`.
+
+Live acceptance still requires the owner's Bunny library/video IDs, verified
+preview assets and an optional short hero reel. See
+[integration guide](docs/bunny-stream-guide.md) and
+[asset inventory](plans/bunny-stream-assets.md). The shared photo gallery was
+not repurposed for video playback.
+
+## Update tool React audit and planned content editor
+
+Read-only image API check returned HTTP200 and62 groups. Current replacement still overwrites shared physical files globally; page attribution is approximate. The20 displayed gallery cards currently repeat five stored images four times, so independent card editing requires stable materialized slots first. No replacement/rebuild was executed during this audit.
+
+See [React content editor implementation plan](plans/update-tool-react-content-editor.md) for the audit, page/section content discovery, immutable assets, per-placement replacement, optional explicit linked groups, text overrides/shared-source edits, future Bunny video integration, task packets U0–U9 and mandatory regression tests. This is planned work, not an implemented editor.

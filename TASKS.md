@@ -9,3 +9,5 @@ Prioritized remaining work.
 5. Expand each project gallery to 20 images by repeating the source five-image sections — DONE locally.
 6. Add a fullscreen image lightbox with previous/next, close, Escape and arrow keys — DONE locally.
 7. Commit the verified parity and gallery changes, then review for merge/deploy.
+8. Bunny Stream video integration — implemented, disabled by default; live
+   assets and owner configuration still required (see `docs/bunny-stream-guide.md`).

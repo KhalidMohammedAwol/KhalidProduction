@@ -1,3 +1,5 @@
+import type { HeroLoop } from "./video-types";
+
 export interface Asset {
   src: string;
   alt: string;
@@ -46,6 +48,7 @@ export interface HomeContent {
   hero: {
     title: string;
     image: Asset;
+    video?: HeroLoop;
   };
   intro: {
     label: string;
