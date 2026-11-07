@@ -418,7 +418,7 @@ button:focus-visible {
   top: 64px;
   z-index: 2;
   width: 100%;
-  font-size: calc((100vw - 48px) * 160 / 916);
+  font-size: calc((100vw - 48px) * 130 / 916);
   line-height: 1;
   letter-spacing: 0;
   white-space: nowrap;
@@ -1799,7 +1799,7 @@ button:focus-visible {
 
 @media (max-width: 1199.98px) {
   .home-hero { padding-inline: 20px; }
-  .home-hero__title { font-size: calc((100vw - 40px) * 160 / 916); }
+  .home-hero__title { font-size: calc((100vw - 40px) * 130 / 916); }
   .home-intro { grid-template-columns: 1fr; gap: 48px; padding: 96px 20px; }
   .home-intro__lead, .home-intro__bio p { max-width: 560px; }
   .home-intro__portrait { height: 640px; }
@@ -1913,7 +1913,7 @@ button:focus-visible {
   }
 
   .home-hero { padding: 80px 16px 48px; }
-  .home-hero__title { font-size: calc((100vw - 32px) * 160 / 916); }
+  .home-hero__title { font-size: calc((100vw - 32px) * 130 / 916); }
   .home-intro { gap: 40px; padding: 64px 16px; }
   .home-intro__portrait { height: 480px; }
   .selected-work { padding: 128px 16px 0; }

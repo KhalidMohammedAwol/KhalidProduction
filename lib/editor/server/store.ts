@@ -22,6 +22,7 @@ const EXTRA_FILES = [
   "content/media-assets.json",
   "content/media-occurrences.json",
   "content/media-link-groups.json",
+  "content/gallery-visibility.json",
 ];
 
 export const EDITABLE_FILES = [

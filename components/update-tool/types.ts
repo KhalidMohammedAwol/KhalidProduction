@@ -23,6 +23,9 @@ export interface CatalogSection {
 }
 
 export interface CatalogPage {
+  cover?: CatalogImage;
+  gallerySections: { id: string; title: string }[];
+  visible?: boolean;
   id: string;
   label: string;
   route: string;
@@ -31,6 +34,8 @@ export interface CatalogPage {
 }
 
 export interface CatalogImage {
+  coverDocId?: string;
+  sectionId?: string;
   occurrenceId: string;
   slotId: string;
   label: string;
@@ -67,6 +72,11 @@ export interface HistoryEntry {
 }
 
 export type ChangeOperation =
+  | { op: "setGalleryVisibility"; slug: string; visible: boolean }
+  | { op: "setCoverAsset"; docId: string; assetId: string; position?: string }
+  | { op: "createGallerySection"; docId: string; title: string }
+  | { op: "removeGallerySection"; docId: string; sectionId: string }
+  | { op: "createGalleryOccurrence"; docId: string; sectionId?: string; assetId: string; position?: string }
   | { op: "setTextOverride"; docId: string; path: string[]; kind: FieldKind; value: string }
   | { op: "setSharedText"; docId: string; path: string[]; value: string }
   | { op: "resetTextOverride"; docId: string; path: string[] }
@@ -75,4 +85,11 @@ export type ChangeOperation =
       occurrenceId: string;
       assetId: string;
       position?: string;
-    };
+    }
+  | {
+      op: "createPostGalleryOccurrence";
+      slug: string;
+      assetId: string;
+      position?: string;
+    }
+  | { op: "removeGalleryOccurrence"; occurrenceId: string };

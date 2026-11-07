@@ -2,18 +2,20 @@
 
 import { useMemo, useState } from "react";
 import type { Asset, ProjectRecord } from "../../../content/types";
-import { getProjectGallerySlots } from "../../../lib/editor/gallery";
+import { getPostGallerySlots, getProjectGallerySlots } from "../../../lib/editor/gallery";
 import { occurrenceToAsset } from "../../../lib/editor/media-resolver";
 import { formatUiText, ui } from "../../../lib/ui";
 import styles from "./Project.module.css";
 import { ProjectGalleryLightbox } from "./ProjectGalleryLightbox";
 
 interface ProjectGalleryProps {
-  project: ProjectRecord;
+  project: Pick<ProjectRecord, "slug" | "gallery" | "gallerySections" | "galleryManaged">;
+  kind?: "project" | "post";
 }
 
 type ResolvedItem = {
   key: string;
+  sectionId?: string;
   asset: Asset;
 };
 
@@ -25,24 +27,29 @@ function chunk<T>(items: T[], size: number): T[][] {
   return groups;
 }
 
-export function ProjectGallery({ project }: ProjectGalleryProps) {
+export function ProjectGallery({ project, kind = "project" }: ProjectGalleryProps) {
   const items = useMemo<ResolvedItem[]>(() => {
-    const slots = getProjectGallerySlots(project.slug);
+    const slots = kind === "post" ? getPostGallerySlots(project.slug) : getProjectGallerySlots(project.slug);
 
     if (slots.length > 0) {
       return slots.flatMap((slot) => {
         const asset = occurrenceToAsset(slot.occurrenceId);
-        return asset ? [{ key: slot.id, asset }] : [];
+        return asset ? [{ key: slot.id, sectionId: slot.sectionId, asset }] : [];
+      }).sort((a, b) => {
+        const sections = project.gallerySections ?? [];
+        return sections.findIndex((section) => section.id === a.sectionId)
+          - sections.findIndex((section) => section.id === b.sectionId);
       });
     }
 
+    if (project.galleryManaged) return [];
     const source = project.gallery;
     if (source.length === 0) return [];
-    return Array.from({ length: source.length * 4 }, (_, index) => ({
+    return Array.from({ length: source.length * (kind === "project" ? 4 : 1) }, (_, index) => ({
       key: `legacy-${index}`,
       asset: source[index % source.length],
     }));
-  }, [project.gallery, project.slug]);
+  }, [project.gallery, project.slug, project.gallerySections, project.galleryManaged, kind]);
 
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const selectedIndex = useMemo(() => {
@@ -77,87 +84,38 @@ export function ProjectGallery({ project }: ProjectGalleryProps) {
     );
   };
 
-  const renderCompleteGroup = (group: ResolvedItem[], start: number) => {
-    return (
-      <>
-        {renderImage(group[0], start, styles.full)}
+  const renderGroup = (group: ResolvedItem[], start: number) => (
+    <>
+      {renderImage(group[0], start, styles.full)}
+      {group.length > 1 && (
         <div className={`project-gallery__sticky-block ${styles.stickyBlock}`}>
           <div className={`project-gallery__column ${styles.column}`}>
             {renderImage(group[1], start + 1, styles.half)}
-            {renderImage(group[2], start + 2, styles.half)}
+            {group[2] && renderImage(group[2], start + 2, styles.half)}
           </div>
-          {renderImage(
+          {group[3] && renderImage(
             group[3],
             start + 3,
             `project-gallery__sticky ${styles.sticky}`,
           )}
         </div>
-        {renderImage(group[4], start + 4, styles.full)}
-      </>
-    );
-  };
+      )}
+      {group[4] && renderImage(group[4], start + 4, styles.full)}
+    </>
+  );
 
-  const renderPartialGroup = (group: ResolvedItem[], start: number) => {
-    if (group.length === 1) {
-      return renderImage(group[0], start, styles.full);
-    }
-    if (group.length === 2) {
-      return (
-        <>
-          {renderImage(group[0], start, styles.full)}
-          {renderImage(group[1], start + 1, styles.full)}
-        </>
-      );
-    }
-    if (group.length === 3) {
-      return (
-        <>
-          {renderImage(group[0], start, styles.full)}
-          <div className={`project-gallery__sticky-block ${styles.stickyBlock}`}>
-            <div className={`project-gallery__column ${styles.column}`}>
-              {renderImage(group[1], start + 1, styles.half)}
-            </div>
-            <div className={`project-gallery__column ${styles.column}`}>
-              {renderImage(group[2], start + 2, styles.half)}
-            </div>
-          </div>
-        </>
-      );
-    }
-    if (group.length === 4) {
-      return (
-        <>
-          {renderImage(group[0], start, styles.full)}
-          <div className={`project-gallery__sticky-block ${styles.stickyBlock}`}>
-            <div className={`project-gallery__column ${styles.column}`}>
-              {renderImage(group[1], start + 1, styles.half)}
-              {renderImage(group[2], start + 2, styles.half)}
-            </div>
-            {renderImage(
-              group[3],
-              start + 3,
-              `project-gallery__sticky ${styles.sticky}`,
-            )}
-          </div>
-        </>
-      );
-    }
-    return renderCompleteGroup(group, start);
-  };
-
-  const groups = useMemo(() => chunk(items, 5), [items]);
-
-  const renderGroup = (group: ResolvedItem[], groupIndex: number) => {
-    const isLast = groupIndex === groups.length - 1;
-    const start = groupIndex * 5;
-    return (
-      <div className={styles.group} key={`gallery-group-${groupIndex}`}>
-        {group.length === 5 || !isLast
-          ? renderCompleteGroup(group, start)
-          : renderPartialGroup(group, start)}
-      </div>
-    );
-  };
+  const groups = useMemo(() => {
+    const sections = [{ id: undefined }, ...(project.gallerySections ?? [])];
+    let start = 0;
+    return sections.flatMap((section) => {
+      const sectionItems = items.filter((item) => item.sectionId === section.id);
+      return chunk(sectionItems, 5).map((group) => {
+        const result = { group, start, sectionId: section.id };
+        start += group.length;
+        return result;
+      });
+    });
+  }, [items, project.gallerySections]);
 
   if (items.length === 0) {
     return <section className={`project-gallery ${styles.gallery}`} />;
@@ -166,7 +124,11 @@ export function ProjectGallery({ project }: ProjectGalleryProps) {
   return (
     <>
       <section className={`project-gallery ${styles.gallery}`}>
-        {groups.map((group, index) => renderGroup(group, index))}
+        {groups.map(({ group, start, sectionId }) => (
+          <div key={group[0].key} className={styles.group} data-photoshoot-section={sectionId}>
+            {renderGroup(group, start)}
+          </div>
+        ))}
       </section>
       {selectedIndex !== null && items[selectedIndex] && (
         <ProjectGalleryLightbox

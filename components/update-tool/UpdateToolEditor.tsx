@@ -23,7 +23,7 @@ const PAGE_GROUP_LABEL: Record<Catalog["pages"][number]["kind"], string> = {
   site: "Shared",
   page: "Pages",
   project: "Projects",
-  post: "Journal",
+  post: "Gallery",
 };
 
 export function UpdateToolEditor() {
@@ -40,6 +40,8 @@ export function UpdateToolEditor() {
   const [historyLoading, setHistoryLoading] = useState(false);
   const [view, setView] = useState<"editor" | "history">("editor");
   const [dialogImage, setDialogImage] = useState<CatalogImage | null>(null);
+  const [addSectionId, setAddSectionId] = useState<string | undefined>();
+  const [addPage, setAddPage] = useState<Catalog["pages"][number] | null>(null);
 
   const loadCatalog = useCallback(async () => {
     const response = await fetch("/api/update-tool/catalog");
@@ -348,6 +350,104 @@ export function UpdateToolEditor() {
             onSave={saveDrafts}
             onReset={resetOverride}
             onOpenImage={setDialogImage}
+            canAddImage={Boolean(selectedPage && ["project", "post"].includes(selectedPage.kind) && selectedPage.id !== "project.videos")}
+            onAddImage={(sectionId) => {
+              setAddSectionId(sectionId);
+              setAddPage(selectedPage);
+            }}
+            onToggleVisibility={async (slug, visible) => {
+              if (!catalog) return;
+              const response = await fetch("/api/update-tool/changes", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ revision: catalog.revision, operations: [{ op: "setGalleryVisibility", slug, visible }] }),
+              });
+              const data = await response.json();
+              if (!response.ok) throw new Error(data.error ?? "Could not update visibility");
+              await reloadAfterMutation();
+              setSavedNotice(visible ? "Gallery is visible to the public." : "Gallery is hidden from the public.");
+            }}
+            onCreateSection={async (title) => {
+              if (!selectedPage) return;
+              const response = await fetch("/api/update-tool/changes", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  revision: catalog.revision,
+                  operations: [{ op: "createGallerySection", docId: selectedPage.id, title }],
+                }),
+              });
+              const data = await response.json();
+              if (!response.ok) {
+                if (response.status === 409) await loadCatalog();
+                throw new Error(data.error ?? "Could not create section");
+              }
+              await loadCatalog();
+              setFilter("images");
+              setSavedNotice("Section created. Add photos below to show it on the page.");
+            }}
+            onRemoveSection={async (sectionId) => {
+              if (!selectedPage || saving) return;
+              setSaving(true);
+              setError(null);
+              setSavedNotice(null);
+              try {
+                const response = await fetch("/api/update-tool/changes", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    revision: catalog.revision,
+                    operations: [{ op: "removeGallerySection", docId: selectedPage.id, sectionId }],
+                  }),
+                });
+                const data = await response.json();
+                if (!response.ok) {
+                  if (response.status === 409) await reloadAfterMutation();
+                  throw new Error(data.error ?? "Could not remove section");
+                }
+                await reloadAfterMutation();
+                setSavedNotice("Section removed. Its uploaded photos remain in the media library.");
+              } catch (err) {
+                setError(err instanceof Error ? err.message : "Could not remove section");
+              } finally {
+                setSaving(false);
+              }
+            }}
+            onRemoveImage={(image) => {
+              void (async () => {
+                setSaving(true);
+                setError(null);
+                try {
+                  const response = await fetch("/api/update-tool/changes", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      revision: catalog.revision,
+                      operations: [
+                        { op: "removeGalleryOccurrence", occurrenceId: image.occurrenceId },
+                      ],
+                    }),
+                  });
+                  const data = await response.json().catch(() => null);
+                  if (!response.ok) {
+                    if (response.status === 409) {
+                      await reloadAfterMutation();
+                      throw new Error("Content changed in another tab; reloaded the latest version.");
+                    }
+                    throw new Error(
+                      data && typeof data.error === "string"
+                        ? data.error
+                        : `Remove failed: ${response.status}`,
+                    );
+                  }
+                  await reloadAfterMutation();
+                  setSavedNotice("Removed this photo.");
+                } catch (err: unknown) {
+                  setError(err instanceof Error ? err.message : "Remove failed");
+                } finally {
+                  setSaving(false);
+                }
+              })();
+            }}
           />
         )}
       </main>
@@ -356,15 +456,21 @@ export function UpdateToolEditor() {
       {savedNotice && (
         <SuccessBanner message={savedNotice} onClose={() => setSavedNotice(null)} />
       )}
-      {dialogImage && (
+      {(dialogImage || addPage) && (
         <ImageDialog
           image={dialogImage}
+          page={addPage}
+          sectionId={addSectionId}
           library={catalog.mediaLibrary}
-          onClose={() => setDialogImage(null)}
+          onClose={() => {
+            setDialogImage(null);
+            setAddPage(null);
+          }}
           onApplied={async () => {
             setDialogImage(null);
+            setAddPage(null);
             await reloadAfterMutation();
-            setSavedNotice("Replaced this placement; refresh preview to see the change.");
+            setSavedNotice("Saved locally; refresh preview to see the changes.");
           }}
           onError={setError}
         />
@@ -389,6 +495,12 @@ interface EditorViewProps {
   onSave: () => void;
   onReset: (field: CatalogField) => void;
   onOpenImage: (image: CatalogImage) => void;
+  canAddImage: boolean;
+  onAddImage: (sectionId?: string) => void;
+  onCreateSection: (title: string) => Promise<void>;
+  onToggleVisibility: (slug: string, visible: boolean) => Promise<void>;
+  onRemoveSection: (sectionId: string) => Promise<void>;
+  onRemoveImage: (image: CatalogImage) => void;
 }
 
 function EditorView({
@@ -407,6 +519,12 @@ function EditorView({
   onSave,
   onReset,
   onOpenImage,
+  canAddImage,
+  onAddImage,
+  onCreateSection,
+  onToggleVisibility,
+  onRemoveSection,
+  onRemoveImage,
 }: EditorViewProps) {
   return (
     <>
@@ -434,6 +552,17 @@ function EditorView({
           </button>
         </div>
       </header>
+
+      {(page?.kind === "post" || page?.kind === "project") && (
+        <button type="button" className={styles.secondaryButton} disabled={saving}
+          onClick={() => void onToggleVisibility(page.kind === "project" ? `project:${page.id.slice(8)}` : page.id.slice(5), page.visible === false)}>
+          {page.visible === false ? "Show to public" : "Hide from public"}
+        </button>
+      )}
+
+      {canAddImage && page && (
+        <CreateSectionForm key={page.id} onCreate={onCreateSection} disabled={saving} />
+      )}
 
       <div className={styles.toolbar}>
         <input
@@ -465,6 +594,24 @@ function EditorView({
         </div>
       </div>
 
+      {page?.cover && (filter === "all" || filter === "images") && (
+        <section className={styles.section} aria-label="Cover photo">
+          <h2 className={styles.sectionTitle}>Cover photo</h2>
+          <p className={styles.muted}>
+            {page.kind === "project"
+              ? page.id === "project.videos"
+                ? "Used on Home and Work wherever Videos appears. The video player is managed separately."
+                : "Used on Home and Work wherever this category appears, and in its project header. Gallery photos are edited separately."
+              : "Used on the gallery card and at the top of this gallery page."}
+          </p>
+          <img className={styles.coverPreview} src={page.cover.src} alt={page.cover.alt || "Current cover photo"}
+            style={{ objectPosition: page.cover.position ?? "center" }} />
+          <button type="button" className={styles.primaryButton} disabled={saving} onClick={() => onOpenImage(page.cover!)}>
+            Change cover photo
+          </button>
+        </section>
+      )}
+
       {filter === "videos" ? (
         <section className={styles.section}>
           <p className={styles.muted}>
@@ -472,7 +619,30 @@ function EditorView({
           </p>
         </section>
       ) : filter === "images" ? (
-        <ImageGrid images={images} onOpenImage={onOpenImage} />
+        <>
+          <ImageGrid
+            title="Existing gallery"
+            busy={saving}
+            images={images.filter((image) => !image.sectionId)}
+            onOpenImage={onOpenImage}
+            canAdd={canAddImage}
+            onAdd={() => onAddImage()}
+            onRemove={onRemoveImage}
+          />
+          {page?.gallerySections.map((section) => (
+            <ImageGrid
+              key={section.id}
+              title={section.title}
+              images={images.filter((image) => image.sectionId === section.id)}
+              onOpenImage={onOpenImage}
+              canAdd={canAddImage}
+              onAdd={() => onAddImage(section.id)}
+              onRemoveSection={() => { void onRemoveSection(section.id); }}
+              busy={saving}
+              onRemove={onRemoveImage}
+            />
+          ))}
+        </>
       ) : (
         sections.map((section) => (
           <section key={section.id} className={styles.section}>
@@ -564,44 +734,139 @@ function FieldRow({ field, draft, onChange, onReset }: FieldRowProps) {
   );
 }
 
+function CreateSectionForm({ onCreate, disabled }: {
+  onCreate: (title: string) => Promise<void>;
+  disabled: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const [title, setTitle] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (!open) return (
+    <div className={styles.toolbar}>
+      <button type="button" className={styles.secondaryButton} disabled={disabled} onClick={() => setOpen(true)}>
+        Add photoshoot section
+      </button>
+    </div>
+  );
+
+  return (
+    <form className={styles.section} onSubmit={async (event) => {
+      event.preventDefault();
+      setBusy(true);
+      setError(null);
+      try {
+        await onCreate(title.trim());
+        setTitle("");
+        setOpen(false);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Could not create section");
+      } finally {
+        setBusy(false);
+      }
+    }}>
+      <label className={styles.fieldLabel} htmlFor="photoshoot-name">Photoshoot name</label>
+      <p className={styles.muted}>This name is only shown in the update tool.</p>
+      <p className={styles.muted}>Create a section, then upload five or more photos. Each group of five repeats the gallery layout with photo 4 sticky on the right.</p>
+      <input id="photoshoot-name" className={styles.input} value={title} maxLength={120} required autoFocus
+        placeholder="For example, Sarah & Ahmed’s wedding" disabled={busy}
+        onChange={(event) => setTitle(event.target.value)} />
+      {error && <p className={styles.noticeError} role="alert">{error}</p>}
+      <div className={styles.fieldControls}>
+        <button type="submit" className={styles.primaryButton} disabled={busy || disabled || !title.trim()}>
+          {busy ? "Creating…" : "Create section"}
+        </button>
+        <button type="button" className={styles.secondaryButton} disabled={busy} onClick={() => setOpen(false)}>Cancel</button>
+      </div>
+    </form>
+  );
+}
+
 function ImageGrid({
+  title,
   images,
   onOpenImage,
+  canAdd,
+  onAdd,
+  onRemove,
+  onRemoveSection,
+  busy = false,
 }: {
+  title: string;
   images: CatalogImage[];
   onOpenImage: (image: CatalogImage) => void;
+  canAdd: boolean;
+  onAdd: () => void;
+  onRemove: (image: CatalogImage) => void;
+  onRemoveSection?: () => void;
+  busy?: boolean;
 }) {
-  if (images.length === 0) {
-    return <p className={styles.muted}>No gallery images are indexed for this page yet.</p>;
-  }
   return (
-    <div className={styles.imageGrid}>
-      {images.map((image) => (
-        <article key={image.occurrenceId} className={styles.imageCard}>
-          <img className={styles.thumb} src={image.src} alt={image.alt || image.label} />
-          <div className={styles.imageMeta}>
-            <h3 className={styles.imageTitle}>{image.label}</h3>
-            <p className={styles.imageAlt}>{image.alt || "No alt text"}</p>
-            <p className={styles.imageRoute}>
-              {image.route || "unused"} · {image.slotId}
-            </p>
-            <button
-              type="button"
-              className={styles.primaryButton}
-              style={{ width: "100%" }}
-              onClick={() => onOpenImage(image)}
-            >
-              Replace this placement
-            </button>
-          </div>
-        </article>
-      ))}
-    </div>
+    <section className={styles.section} aria-label={title}>
+      <div className={styles.fieldHead}>
+        <h2 className={styles.sectionTitle}>{title}</h2>
+        {onRemoveSection && (
+          <button type="button" className={styles.secondaryButton} onClick={onRemoveSection} disabled={busy}>
+            Remove section
+          </button>
+        )}
+      </div>
+      {canAdd && (
+        <button type="button" className={styles.primaryButton} onClick={onAdd} disabled={busy}>
+          Add photos
+        </button>
+      )}
+      {canAdd && (
+        <p className={styles.muted}>Every five photos: full width → left top → left bottom → sticky right → full width.</p>
+      )}
+      {images.length === 0 ? (
+        <p className={styles.muted}>No gallery images are indexed for this page yet.</p>
+      ) : (
+        <div className={styles.imageGrid}>
+          {images.map((image, index) => (
+            <article key={image.occurrenceId} className={styles.imageCard}>
+              <img className={styles.thumb} src={image.src} alt={image.alt || image.label} />
+              <div className={styles.imageMeta}>
+                <h3 className={styles.imageTitle}>{image.label}</h3>
+                <p className={styles.imageAlt}>
+                  Group {Math.floor(index / 5) + 1} · {["Full width", "Left top", "Left bottom", "Sticky right", "Full width"][index % 5]}
+                </p>
+                <p className={styles.imageAlt}>{image.alt || "No alt text"}</p>
+                <p className={styles.imageRoute}>
+                  {image.route || "unused"} · {image.slotId}
+                </p>
+                <button
+                  type="button"
+                  className={styles.primaryButton}
+                  style={{ width: "100%" }}
+                  disabled={busy}
+                  onClick={() => onOpenImage(image)}
+                >
+                  Replace this placement
+                </button>
+                <button
+                  type="button"
+                  className={styles.secondaryButton}
+                  style={{ width: "100%", marginTop: 8 }}
+                  disabled={busy}
+                  onClick={() => onRemove(image)}
+                >
+                  Remove photo
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 
 interface ImageDialogProps {
-  image: CatalogImage;
+  image: CatalogImage | null;
+  page: Catalog["pages"][number] | null;
+  sectionId?: string;
   library: Catalog["mediaLibrary"];
   onClose: () => void;
   onApplied: () => Promise<void>;
@@ -610,17 +875,30 @@ interface ImageDialogProps {
 
 function ImageDialog({
   image,
+  page,
+  sectionId,
   library,
   onClose,
   onApplied,
   onError,
 }: ImageDialogProps) {
-  const [file, setFile] = useState<File | null>(null);
+  const isAdd = page != null;
+  const isCover = Boolean(image?.coverDocId);
+  const [files, setFiles] = useState<File[]>([]);
+  const [uploadProgress, setUploadProgress] = useState("");
+  const stagedAssets = useRef(new Map<File, string>());
   const [preview, setPreview] = useState<string | null>(null);
   const [assetId, setAssetId] = useState<string | null>(null);
-  const [position, setPosition] = useState(image.position || "50% 50%");
+  const [position, setPosition] = useState(image?.position || "50% 50%");
   const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const dialogTitle = isAdd
+    ? `Add photos to ${page!.gallerySections.find((section) => section.id === sectionId)?.title ?? page!.label}`
+    : isCover ? "Change cover photo" : `Replace ${image?.label ?? ""}`;
+  const dialogSubtitle = isAdd
+    ? page!.route
+    : `${image?.route || "unused"} · ${image?.slotId}`;
 
   const selectedSrc = useMemo(() => {
     if (preview) return preview;
@@ -634,40 +912,46 @@ function ImageDialog({
     };
   }, [preview]);
 
-  function chooseFile(next: File | null) {
+  function chooseFiles(next: File[]) {
     if (preview) URL.revokeObjectURL(preview);
-    setFile(next);
+    setFiles(next);
+    stagedAssets.current.clear();
     setAssetId(null);
     setPosition("50% 50%");
-    setPreview(next ? URL.createObjectURL(next) : null);
+    setPreview(next.length === 1 ? URL.createObjectURL(next[0]) : null);
   }
 
   async function apply() {
     setBusy(true);
     onError("");
     try {
-      let targetAssetId = assetId;
-      if (file) {
-        const formData = new FormData();
-        formData.append("file", file);
-        const uploadResponse = await fetch("/api/update-tool/uploads", {
-          method: "POST",
-          body: formData,
-        });
-        const uploadData = await uploadResponse.json().catch(() => null);
-        if (!uploadResponse.ok) {
-          throw new Error(
-            uploadData && typeof uploadData.error === "string"
-              ? uploadData.error
-              : `Upload failed: ${uploadResponse.status}`,
-          );
+      const targetAssetIds: string[] = [];
+      for (const [index, file] of files.entries()) {
+        setUploadProgress(`Uploading ${index + 1} of ${files.length}…`);
+        let uploadedId = stagedAssets.current.get(file);
+        if (!uploadedId) {
+          const formData = new FormData();
+          formData.append("file", file);
+          const uploadResponse = await fetch("/api/update-tool/uploads", {
+            method: "POST",
+            body: formData,
+          });
+          const uploadData = await uploadResponse.json().catch(() => null);
+          if (!uploadResponse.ok) {
+            throw new Error(
+              uploadData && typeof uploadData.error === "string"
+                ? `${file.name}: ${uploadData.error}`
+                : `Upload failed: ${uploadResponse.status}`,
+            );
+          }
+          uploadedId = uploadData.asset.id as string;
+          stagedAssets.current.set(file, uploadedId);
         }
-        targetAssetId = uploadData.asset.id as string;
+        targetAssetIds.push(uploadedId);
       }
-
-      if (!targetAssetId) {
-        throw new Error("Choose an image to apply.");
-      }
+      if (files.length === 0 && assetId) targetAssetIds.push(assetId);
+      if (targetAssetIds.length === 0) throw new Error("Choose photos to add.");
+      setUploadProgress(isAdd ? "Adding photos…" : "Applying…");
 
       // Uploading stages a new asset, which changes the content revision.
       // Fetch the latest revision right before committing so the assignment
@@ -681,19 +965,31 @@ function ImageDialog({
         throw new Error("Could not read the current content revision.");
       }
 
+      const operations: ChangeOperation[] = isAdd
+        ? targetAssetIds.map((targetAssetId) => ({
+            op: "createGalleryOccurrence",
+            docId: page!.id,
+            sectionId,
+            assetId: targetAssetId,
+            position,
+          }))
+        : image?.coverDocId
+          ? [{ op: "setCoverAsset", docId: image.coverDocId, assetId: targetAssetIds[0], position }]
+        : image
+          ? [{
+              op: "assignAssetToOccurrence",
+              occurrenceId: image.occurrenceId,
+              assetId: targetAssetIds[0],
+              position,
+            }]
+          : [];
+
       const response = await fetch("/api/update-tool/changes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           revision: latestCatalog.revision,
-          operations: [
-            {
-              op: "assignAssetToOccurrence",
-              occurrenceId: image.occurrenceId,
-              assetId: targetAssetId,
-              position,
-            },
-          ],
+          operations,
         }),
       });
       const data = await response.json().catch(() => null);
@@ -710,23 +1006,37 @@ function ImageDialog({
   }
 
   return (
-    <div className={styles.dialogBackdrop} role="dialog" aria-modal="true" aria-label="Replace image">
+    <div className={styles.dialogBackdrop} role="dialog" aria-modal="true" aria-label={dialogTitle}>
       <div className={styles.dialog}>
-        <h2 className={styles.dialogTitle}>Replace {image.label}</h2>
+        <h2 className={styles.dialogTitle}>{dialogTitle}</h2>
         <p className={styles.muted} style={{ margin: "0 0 16px" }}>
-          {image.route || "unused"} · {image.slotId} · Only this placement changes.
+          {dialogSubtitle}
         </p>
 
         <label className={styles.dialogLabel} htmlFor="replace-upload">
-          Upload a new image
+          {isAdd ? "Upload photos" : "Upload a new image"}
         </label>
         <input
           ref={inputRef}
           id="replace-upload"
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          onChange={(event) => chooseFile(event.target.files?.[0] ?? null)}
+          multiple={isAdd}
+          disabled={busy}
+          onChange={(event) => chooseFiles(Array.from(event.target.files ?? []))}
         />
+        {isAdd && (
+          <p className={styles.muted}>
+            Select five or more photos together. Each group of five uses the same layout:
+            full width, two on the left, one sticky on the right, then full width.
+            Photos are added in the order shown below.
+          </p>
+        )}
+        {files.length > 1 && (
+          <ol className={styles.uploadOrder} aria-label="Photo upload order">
+            {files.map((file, index) => <li key={`${file.name}-${index}`}>{file.name}</li>)}
+          </ol>
+        )}
         {preview && <img className={styles.preview} src={preview} alt="Upload preview" />}
 
         {selectedSrc && (
@@ -746,9 +1056,11 @@ function ImageDialog({
               className={`${styles.libraryAsset} ${
                 asset.id === assetId ? styles.libraryAssetSelected : ""
               }`}
+              disabled={busy}
               onClick={() => {
                 if (preview) URL.revokeObjectURL(preview);
-                setFile(null);
+                setFiles([]);
+                stagedAssets.current.clear();
                 setPreview(null);
                 setAssetId(asset.id);
                 setPosition("50% 50%");
@@ -767,9 +1079,9 @@ function ImageDialog({
             type="button"
             className={styles.primaryButton}
             onClick={apply}
-            disabled={busy || (!file && !assetId)}
+            disabled={busy || (files.length === 0 && !assetId)}
           >
-            {busy ? "Applying…" : "Replace this placement"}
+            {busy ? uploadProgress || "Applying…" : isAdd ? `Add ${files.length > 1 ? `${files.length} photos` : "photo"}` : isCover ? "Save cover photo" : "Replace this placement"}
           </button>
         </div>
       </div>

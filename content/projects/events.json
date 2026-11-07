@@ -7,9 +7,11 @@
   "role": "Photography",
   "description": "A concrete house over fresh snow, shot across two white days for a book about quiet buildings. Glass full of sky.",
   "cover": {
-    "src": "/assets/framerusercontent.com/images/VbBMn3BSzRUXWP4aiSSICaponig.0v66ppa.jpg",
+    "src": "/uploads/asset-5b33a20c-3e8d-4971-840a-a38341e7c1ad.jpg",
     "alt": "",
-    "position": "center"
+    "width": 5984,
+    "height": 3188,
+    "position": "50% 50%"
   },
   "gallery": [
     {
@@ -43,10 +45,19 @@
       "height": 1808
     }
   ],
-  "next": { "label": "Next project", "slug": "lifeguard-blue" },
+  "next": {
+    "label": "Next project",
+    "slug": "lifeguard-blue"
+  },
   "seo": {
     "title": "Events — Cole Navarro",
     "description": "A concrete house over fresh snow, shot for a book about quiet buildings.",
     "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
-  }
+  },
+  "gallerySections": [
+    {
+      "id": "shoot-c9181731-8694-480c-976e-66937b7a374e",
+      "title": "Junayd"
+    }
+  ]
 }

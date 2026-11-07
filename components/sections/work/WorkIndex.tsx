@@ -9,10 +9,17 @@ interface WorkIndexProps {
 }
 
 export function WorkIndex({ projects }: WorkIndexProps) {
+  const categories = ["videos", "weddings", "portraits", "events", "indoor-season"]
+    .flatMap((slug) => {
+      const project = projects.find((entry) => entry.slug === slug);
+      if (!project) return [];
+      return [{ ...project, title: slug === "indoor-season" ? "Creative" : project.title }];
+    });
+
   return (
     <>
       <h1 className="sr-only">{ui.workIndex.srTitle}</h1>
-      <WorkShowcase projects={projects} />
+      <WorkShowcase projects={categories} />
       <section className="work-list content-pad">
         <p className="eyebrow mono">{ui.workIndex.selectedLabel}</p>
         <div>

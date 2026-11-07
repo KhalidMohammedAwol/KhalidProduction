@@ -2,19 +2,20 @@ import aboutJson from "../content/about.json";
 import contactJson from "../content/contact.json";
 import homeJson from "../content/home.json";
 import siteJson from "../content/site.json";
+import galleryVisibilityJson from "../content/gallery-visibility.json";
 import eventsJson from "../content/projects/events.json";
 import indoorSeasonJson from "../content/projects/indoor-season.json";
 import lifeguardBlueJson from "../content/projects/lifeguard-blue.json";
 import portraitsJson from "../content/projects/portraits.json";
 import videosJson from "../content/projects/videos.json";
 import weddingsJson from "../content/projects/weddings.json";
-import colourAtHighNoonJson from "../content/journal/colour-at-high-noon.json";
-import oneColourOneGestureJson from "../content/journal/one-colour-one-gesture.json";
-import packingLightJson from "../content/journal/packing-light.json";
-import tailoringInTallGrassJson from "../content/journal/tailoring-in-tall-grass.json";
-import twoWhiteDaysJson from "../content/journal/two-white-days.json";
-import warmLampsColdCoatsJson from "../content/journal/warm-lamps-cold-coats.json";
-import whatAFaceHoldsJson from "../content/journal/what-a-face-holds.json";
+import colourAtHighNoonJson from "../content/gallery/colour-at-high-noon.json";
+import oneColourOneGestureJson from "../content/gallery/one-colour-one-gesture.json";
+import packingLightJson from "../content/gallery/packing-light.json";
+import tailoringInTallGrassJson from "../content/gallery/tailoring-in-tall-grass.json";
+import twoWhiteDaysJson from "../content/gallery/two-white-days.json";
+import warmLampsColdCoatsJson from "../content/gallery/warm-lamps-cold-coats.json";
+import whatAFaceHoldsJson from "../content/gallery/what-a-face-holds.json";
 import type {
   AboutContent,
   ContactContent,
@@ -58,13 +59,27 @@ export const posts = [
   applyDocumentOverrides(twoWhiteDaysJson, "post.two-white-days"),
 ] as PostRecord[];
 
+export const visibleProjects = projects.filter(
+  (project) => !(galleryVisibilityJson as string[]).includes(`project:${project.slug}`),
+);
+
+export const visibleWorkProjects = workProjects.filter(
+  (project) => !(galleryVisibilityJson as string[]).includes(`project:${project.slug}`),
+);
+
 export function getProject(slug: string): ProjectRecord | undefined {
+  if ((galleryVisibilityJson as string[]).includes(`project:${slug}`)) return undefined;
   return projects.find((project) => project.slug === slug);
 }
 
 export function getPost(slug: string): PostRecord | undefined {
-  return posts.find((post) => post.slug === slug);
+  const post = posts.find((entry) => entry.slug === slug);
+  if (!post) return undefined;
+  // Visibility is a build-time content setting; do not expose hidden gallery routes.
+  return (galleryVisibilityJson as string[]).includes(slug) ? undefined : post;
 }
+
+export const visiblePosts = posts.filter((post) => !(galleryVisibilityJson as string[]).includes(post.slug));
 
 export function getSelectedProjects(): ProjectRecord[] {
   return home.selected.slugs

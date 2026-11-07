@@ -139,7 +139,14 @@ export interface ContactContent {
   directLabel: string;
 }
 
+export interface GallerySection {
+  id: string;
+  title: string;
+}
+
 export interface ProjectRecord {
+  gallerySections?: GallerySection[];
+  galleryManaged?: boolean;
   slug: string;
   title: string;
   year: string;
@@ -163,6 +170,8 @@ export interface ArticleSection {
 }
 
 export interface PostRecord {
+  gallerySections?: GallerySection[];
+  galleryManaged?: boolean;
   slug: string;
   title: string;
   dateISO: string;

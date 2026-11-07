@@ -37,3 +37,26 @@ test("reduced motion bypasses the page wipe", async ({ page }) => {
     animation instanceof CSSAnimation && animation.animationName === "reveal-page",
   ))).toBe(false);
 });
+
+for (const mode of ["normal", "reduced", "without-view-transitions"] as const) {
+  test(`next project opens at the top from the previous page bottom (${mode})`, async ({ page }) => {
+    if (mode === "reduced") await page.emulateMedia({ reducedMotion: "reduce" });
+    if (mode === "without-view-transitions") {
+      await page.addInitScript(() => Object.defineProperty(document, "startViewTransition", { value: undefined }));
+    }
+    await page.goto("/work/weddings");
+    await page.waitForLoadState("networkidle");
+    const next = page.locator('main a[href="/work/portraits"]').last();
+    await next.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+    // Leave wheel momentum running while the shared site shell navigates.
+    await page.mouse.move(200, 200);
+    await page.mouse.wheel(0, -120);
+    await next.evaluate((link: HTMLAnchorElement) => link.click());
+    await expect(page).toHaveURL(/\/work\/portraits$/);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await page.waitForTimeout(1200);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.locator(".project-hero")).toBeInViewport();
+  });
+}

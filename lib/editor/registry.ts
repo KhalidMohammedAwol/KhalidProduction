@@ -19,13 +19,13 @@ export const CONTENT_DOCS: ContentDocDef[] = [
   { id: "project.events", label: "Events", route: "/work/events", path: "projects/events.json", kind: "project" },
   { id: "project.indoor-season", label: "Indoor Season", route: "/work/indoor-season", path: "projects/indoor-season.json", kind: "project" },
   { id: "project.lifeguard-blue", label: "Lifeguard Blue", route: "/work/lifeguard-blue", path: "projects/lifeguard-blue.json", kind: "project" },
-  { id: "post.one-colour-one-gesture", label: "One colour, one gesture", route: "/journal/one-colour-one-gesture", path: "journal/one-colour-one-gesture.json", kind: "post" },
-  { id: "post.tailoring-in-tall-grass", label: "Tailoring in tall grass", route: "/journal/tailoring-in-tall-grass", path: "journal/tailoring-in-tall-grass.json", kind: "post" },
-  { id: "post.packing-light", label: "Packing light", route: "/journal/packing-light", path: "journal/packing-light.json", kind: "post" },
-  { id: "post.what-a-face-holds", label: "What a face holds", route: "/journal/what-a-face-holds", path: "journal/what-a-face-holds.json", kind: "post" },
-  { id: "post.colour-at-high-noon", label: "Colour at high noon", route: "/journal/colour-at-high-noon", path: "journal/colour-at-high-noon.json", kind: "post" },
-  { id: "post.warm-lamps-cold-coats", label: "Warm lamps, cold coats", route: "/journal/warm-lamps-cold-coats", path: "journal/warm-lamps-cold-coats.json", kind: "post" },
-  { id: "post.two-white-days", label: "Two white days", route: "/journal/two-white-days", path: "journal/two-white-days.json", kind: "post" },
+  { id: "post.one-colour-one-gesture", label: "One colour, one gesture", route: "/gallery/one-colour-one-gesture", path: "gallery/one-colour-one-gesture.json", kind: "post" },
+  { id: "post.tailoring-in-tall-grass", label: "Tailoring in tall grass", route: "/gallery/tailoring-in-tall-grass", path: "gallery/tailoring-in-tall-grass.json", kind: "post" },
+  { id: "post.packing-light", label: "Packing light", route: "/gallery/packing-light", path: "gallery/packing-light.json", kind: "post" },
+  { id: "post.what-a-face-holds", label: "What a face holds", route: "/gallery/what-a-face-holds", path: "gallery/what-a-face-holds.json", kind: "post" },
+  { id: "post.colour-at-high-noon", label: "Colour at high noon", route: "/gallery/colour-at-high-noon", path: "gallery/colour-at-high-noon.json", kind: "post" },
+  { id: "post.warm-lamps-cold-coats", label: "Warm lamps, cold coats", route: "/gallery/warm-lamps-cold-coats", path: "gallery/warm-lamps-cold-coats.json", kind: "post" },
+  { id: "post.two-white-days", label: "Two white days", route: "/gallery/two-white-days", path: "gallery/two-white-days.json", kind: "post" },
 ];
 
 export function getContentDoc(id: string): ContentDocDef | undefined {
@@ -48,6 +48,7 @@ const SECTION_LABELS: Record<string, string> = {
   quote: "Quote",
   cover: "Cover",
   gallery: "Gallery",
+  gallerySections: "Photoshoot sections",
   next: "Next project",
   sections: "Article",
   relatedSlugs: "Related",
@@ -66,6 +67,7 @@ export function sectionLabel(doc: ContentDocDef, path: string[]): string {
 }
 
 const SKIP_KEYS = new Set([
+  "id",
   "slug",
   "slugs",
   "relatedSlugs",

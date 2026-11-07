@@ -1,4 +1,5 @@
 import path from "path";
+import type { Asset } from "../../content/types";
 import type {
   GallerySlot,
   ImageOccurrence,
@@ -31,6 +32,9 @@ export interface CatalogSection {
 }
 
 export interface CatalogPage {
+  visible?: boolean;
+  cover?: CatalogImage;
+  gallerySections: { id: string; title: string }[];
   id: string;
   label: string;
   route: string;
@@ -39,6 +43,8 @@ export interface CatalogPage {
 }
 
 export interface CatalogImage {
+  coverDocId?: string;
+  sectionId?: string;
   occurrenceId: string;
   slotId: string;
   label: string;
@@ -140,15 +146,16 @@ function labelForSlot(slotId: string): string {
 }
 
 export async function buildCatalog(): Promise<Catalog> {
-  const [overrides, mediaOccurrences, mediaAssets] = await Promise.all([
+  const [overrides, mediaOccurrences, mediaAssets, hiddenGalleries] = await Promise.all([
     readEditableJson<PageOverrides>("content/page-overrides.json"),
     readEditableJson<Record<string, ImageOccurrence>>("content/media-occurrences.json"),
     readEditableJson<MediaAsset[]>("content/media-assets.json"),
+    readEditableJson<string[]>("content/gallery-visibility.json"),
   ]);
 
   const pages: CatalogPage[] = [];
   for (const doc of CONTENT_DOCS) {
-    const document = await readEditableJson<unknown>(
+    const document = await readEditableJson<{ cover?: Asset; gallerySections?: { id: string; title: string }[] }>(
       path.posix.join("content", doc.path),
     );
     pages.push({
@@ -156,7 +163,22 @@ export async function buildCatalog(): Promise<Catalog> {
       label: doc.label,
       route: doc.route,
       kind: doc.kind,
+      visible: doc.kind === "post" ? !hiddenGalleries.includes(doc.id.slice(5)) : doc.kind === "project" ? !hiddenGalleries.includes(`project:${doc.id.slice(8)}`) : undefined,
       sections: buildFields(doc, document, overrides),
+      cover: document.cover && (doc.kind === "project" || doc.kind === "post") ? {
+        ...document.cover,
+        coverDocId: doc.id,
+        occurrenceId: `${doc.id.replace(".", ":")}:cover`,
+        slotId: "cover",
+        label: "Cover photo",
+        assetId: mediaAssets.find((asset) => asset.kind === "image" && asset.src === document.cover!.src)?.id ?? "",
+        route: doc.route,
+        section: "Cover",
+      } : undefined,
+      gallerySections: (document.gallerySections ?? []).map((section, index) => ({
+        ...section,
+        title: overrides[`${doc.id}.gallerySections.${index}.title`]?.value ?? section.title,
+      })),
     });
   }
 
@@ -170,12 +192,15 @@ export async function buildCatalog(): Promise<Catalog> {
     const parts = occurrenceId.split(":");
     const slug = parts[1] ?? "";
     const slotId = occurrenceId.split(":").pop() ?? occurrenceId;
-    const project = CONTENT_DOCS.find(
-      (doc) => doc.kind === "project" && doc.id === `project.${slug}`,
+    const owner = CONTENT_DOCS.find(
+      (doc) =>
+        (doc.kind === "project" && doc.id === `project.${slug}`) ||
+        (doc.kind === "post" && doc.id === `post.${slug}`),
     );
 
     images.push({
       occurrenceId,
+      sectionId: occurrence.sectionId,
       slotId,
       label: labelForSlot(slotId),
       assetId: asset.id,
@@ -184,7 +209,7 @@ export async function buildCatalog(): Promise<Catalog> {
       position: occurrence.position,
       width: asset.width,
       height: asset.height,
-      route: project?.route ?? "",
+      route: owner?.route ?? "",
       section: "Gallery",
     });
   }

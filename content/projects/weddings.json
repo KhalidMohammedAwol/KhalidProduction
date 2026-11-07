@@ -7,9 +7,11 @@
   "role": "Photography",
   "description": "Oversized tailoring in the tall grass outside Marfa, under a sky that refused to clear. Three faces, one quiet palette.",
   "cover": {
-    "src": "/assets/framerusercontent.com/images/3qZijgOzas4L3uxsnDnuxha3Y8U.02ktby2.jpg",
+    "src": "/uploads/asset-fe20d9ea-03a1-4514-929f-7c1ec5367cb1.jpg",
     "alt": "",
-    "position": "center"
+    "width": 4672,
+    "height": 7008,
+    "position": "64% 29%"
   },
   "gallery": [
     {
@@ -43,10 +45,14 @@
       "height": 1581
     }
   ],
-  "next": { "label": "Next project", "slug": "portraits" },
+  "next": {
+    "label": "Next project",
+    "slug": "portraits"
+  },
   "seo": {
     "title": "Weddings — Cole Navarro",
     "description": "Oversized tailoring in the tall grass outside Marfa.",
     "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
-  }
+  },
+  "gallerySections": []
 }

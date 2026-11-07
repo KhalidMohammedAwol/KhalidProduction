@@ -5,7 +5,7 @@ import { ProjectGallery } from "../../../../components/sections/project/ProjectG
 import { ProjectHero } from "../../../../components/sections/project/ProjectHero";
 import { ProjectStory } from "../../../../components/sections/project/ProjectStory";
 import { VideosPage } from "../../../../components/sections/video/VideosPage";
-import { getNextProject, getProject, projects } from "../../../../lib/content";
+import { getNextProject, getProject, visibleProjects } from "../../../../lib/content";
 import { createMetadata } from "../../../../lib/metadata";
 import {
   isEnabledCollection,
@@ -17,7 +17,7 @@ interface ProjectPageProps {
 }
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return visibleProjects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {

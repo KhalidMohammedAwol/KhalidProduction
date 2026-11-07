@@ -2,6 +2,7 @@
 
 import Lenis from "lenis";
 import { useEffect } from "react";
+import { registerPageScroll } from "../../lib/page-scroll";
 
 export function SmoothScroll() {
   useEffect(() => {
@@ -13,6 +14,7 @@ export function SmoothScroll() {
       syncTouch: false,
       anchors: true,
     });
+    const unregister = registerPageScroll(lenis);
     let frame = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -22,6 +24,7 @@ export function SmoothScroll() {
 
     return () => {
       cancelAnimationFrame(frame);
+      unregister();
       lenis.destroy();
     };
   }, []);

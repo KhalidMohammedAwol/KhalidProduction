@@ -7,9 +7,11 @@
   "role": "Photography",
   "description": "Close portraits in available light: freckles, pores, a stray hair. What a face holds when nobody asks it to perform.",
   "cover": {
-    "src": "/assets/framerusercontent.com/images/36rSu6HMeTcG4pBB3ToUyMKus.1gjfbmc.jpg",
+    "src": "/uploads/asset-b4e2d09e-1e88-452c-8505-32847006853f.jpg",
     "alt": "",
-    "position": "center"
+    "width": 7008,
+    "height": 4672,
+    "position": "28% 45%"
   },
   "gallery": [
     {
@@ -43,10 +45,19 @@
       "height": 1600
     }
   ],
-  "next": { "label": "Next project", "slug": "events" },
+  "next": {
+    "label": "Next project",
+    "slug": "events"
+  },
   "seo": {
     "title": "Portraits — Cole Navarro",
     "description": "Close portraits in available light.",
     "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
-  }
+  },
+  "gallerySections": [
+    {
+      "id": "shoot-0456a074-0954-4f0a-b2a6-9d1d81836728",
+      "title": "Mesfin"
+    }
+  ]
 }

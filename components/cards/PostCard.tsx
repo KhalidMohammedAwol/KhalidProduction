@@ -11,7 +11,7 @@ interface PostCardProps {
 export function PostCard({ post, featured = false }: PostCardProps) {
   return (
     <Link
-      href={`/journal/${post.slug}`}
+      href={`/gallery/${post.slug}`}
       className={`post-card${featured ? " post-card--featured" : ""}`}
     >
       <div className="post-card__content">

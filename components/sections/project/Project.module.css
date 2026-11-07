@@ -151,6 +151,10 @@
   gap: 4px;
 }
 
+.gallery .column:only-child {
+  flex: 0 0 calc((100% - 4px) / 2);
+}
+
 .gallery .sticky {
   position: sticky;
   top: 64px;
@@ -242,6 +246,7 @@
   }
 
   .gallery .column,
+  .gallery .column:only-child,
   .gallery .sticky {
     flex: none;
     width: 100%;

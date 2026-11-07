@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArticleBody } from "../../../../components/sections/journal/ArticleBody";
+import { GalleryBody } from "../../../../components/sections/gallery/GalleryBody";
 import { ArticleHero } from "../../../../components/sections/journal/ArticleHero";
-import { RelatedPosts } from "../../../../components/sections/journal/RelatedPosts";
-import { getPost, getRelatedPosts, posts } from "../../../../lib/content";
+import { getPost, posts } from "../../../../lib/content";
 import { createMetadata } from "../../../../lib/metadata";
 
 interface PostPageProps {
@@ -18,7 +17,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return createMetadata(post.seo, `/journal/${post.slug}`);
+  return createMetadata(post.seo, `/gallery/${post.slug}`);
 }
 
 export default async function PostPage({ params }: PostPageProps) {
@@ -29,8 +28,7 @@ export default async function PostPage({ params }: PostPageProps) {
   return (
     <>
       <ArticleHero post={post} />
-      <ArticleBody post={post} />
-      <RelatedPosts posts={getRelatedPosts(post)} />
+      <GalleryBody post={post} />
     </>
   );
 }

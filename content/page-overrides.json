@@ -2,5 +2,45 @@
   "project.indoor-season.title": {
     "kind": "text",
     "value": "Outdoor Season"
+  },
+  "site.footer.links.2.label": {
+    "kind": "text",
+    "value": "Tiktok"
+  },
+  "home.seo.title": {
+    "kind": "seo",
+    "value": "Khalid Production — Photographer & filmmaker in Seattle, Washington"
+  },
+  "home.hero.title": {
+    "kind": "text",
+    "value": "Khalid Production"
+  },
+  "home.closing.place": {
+    "kind": "text",
+    "value": "Seattle, WA "
+  },
+  "about.seo.description": {
+    "kind": "seo",
+    "value": "Photographer and filmmaker based in Seattle, WA."
+  },
+  "about.hero.title": {
+    "kind": "text",
+    "value": "Khalid Production"
+  },
+  "about.hero.meta.0": {
+    "kind": "text",
+    "value": "Since 2020"
+  },
+  "about.statement.text": {
+    "kind": "text",
+    "value": "I photograph weddings, portraits, and meaningful celebrations, from Seattle to wherever the story unfolds. Five years in, I still approach every project with fresh eyes, a cinematic perspective, and an appreciation for the moments that make each story unique."
+  },
+  "site.navigation.2.label": {
+    "kind": "text",
+    "value": "Gallery"
+  },
+  "project.events.year": {
+    "kind": "text",
+    "value": ""
   }
 }

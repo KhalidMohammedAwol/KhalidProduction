@@ -16,6 +16,7 @@ export interface MediaAsset {
 }
 
 export interface ImageOccurrence {
+  sectionId?: string;
   id: string;
   assetId: string;
   alt: string;
@@ -30,6 +31,7 @@ export interface MediaLinkGroup {
 }
 
 export interface GallerySlot {
+  sectionId?: string;
   id: string;
   occurrenceId: string;
 }

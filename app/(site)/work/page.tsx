@@ -1,6 +1,6 @@
 import { WorkIndex } from "../../../components/sections/work/WorkIndex";
 import { createMetadata } from "../../../lib/metadata";
-import { workProjects } from "../../../lib/content";
+import { visibleWorkProjects } from "../../../lib/content";
 
 export const metadata = createMetadata(
   {
@@ -11,5 +11,5 @@ export const metadata = createMetadata(
 );
 
 export default function WorkPage() {
-  return <WorkIndex projects={workProjects} />;
+  return <WorkIndex projects={visibleWorkProjects} />;
 }

@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { scrollPageToTop } from "../../lib/page-scroll";
 
 // Framer's enter mask uses angle + 90 degrees, with a 30% soft edge.
 // Mask the incoming snapshot so the previous page remains visible beneath it.
@@ -55,9 +56,14 @@ export function PageTransition() {
   const pending = useRef<(() => void) | null>(null);
   const active = useRef<PageViewTransition | null>(null);
   const currentPath = useRef(pathname);
+  const resetScrollOnCommit = useRef(false);
 
   // Resolve only when React has committed the destination, before its paint.
   useLayoutEffect(() => {
+    if (currentPath.current !== pathname && resetScrollOnCommit.current) {
+      resetScrollOnCommit.current = false;
+      scrollPageToTop();
+    }
     currentPath.current = pathname;
     pending.current?.();
   }, [pathname]);
@@ -118,11 +124,16 @@ export function PageTransition() {
       // Preserve hash/query-only, external and admin navigation semantics.
       if (destination.origin !== location.origin || destination.pathname === location.pathname || destination.pathname.startsWith("/update-tool")) return;
       event.preventDefault();
-      navigate(() => router.push(destination.pathname + destination.search + destination.hash));
+      navigate(() => {
+        // Reset before capturing the incoming page; leave hash targets to Next.
+        resetScrollOnCommit.current = !destination.hash;
+        router.push(destination.pathname + destination.search + destination.hash);
+      });
     };
 
     // Capture before the router handles popstate; Next retains scroll restoration.
     const onPopState = () => {
+      resetScrollOnCommit.current = false;
       if (location.pathname !== currentPath.current) {
         navigate(() => {
           // History may commit while the browser captures the old snapshot.

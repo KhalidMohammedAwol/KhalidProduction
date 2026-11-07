@@ -168,3 +168,33 @@ Delivered: `components/video/VideoLightbox.tsx` and its CSS module, updated
 `migration/verification/bunny-stream.spec.ts` /
 `migration/verification/project-lightbox.spec.ts`. Verified with `npx tsc
 --noEmit`, `npm run lint`, and the Bunny + project-lightbox Playwright specs.
+
+### Photoshoot sections in the update tool
+
+- Added **Add photoshoot section** to photo projects (including Weddings) and gallery pages. Users name the section and add photos to it from uploads or the library; titles remain editable with the existing text editor.
+- Named sections render after existing photos with the existing gallery layouts and lightbox. Empty sections stay hidden. No photoshoots were added to authored content.
+- Verification: TypeScript, targeted ESLint, and `node scripts/editor/test-sections.mjs` passed. The disposable browser/API test covers creation, assignment, invalid input and section ownership, stale revisions, 1–6-photo layouts, lightbox, phone width, title editing, standalone galleries, and removal.
+
+### Photoshoot upload and five-photo layout follow-up
+
+- Added multi-file uploads with a visible file order and upload progress. Photos are assigned to the selected section in that order; each consecutive five repeats the existing gallery arrangement.
+- Removed alternate partial-group arrangements: photos now fill the same five positions as they are added, with photo 4 sticky on desktop and tablet. Phone galleries retain their existing stacked behavior. The editor labels each photo's group and placement.
+- Verification passed: TypeScript, targeted ESLint, and the disposable browser/API suite, including ordered ten-photo uploads and physical sticky pin/release in both resulting five-photo groups. Authored content and uploads were unchanged by testing.
+
+### Section removal and continuous galleries
+
+- Added **Remove section** to named sections in the update tool. Removal deletes that section's placements, keeps uploaded assets, and reindexes later sections' text overrides. Existing revision checking and backups apply.
+- Removed public section headings and their spacing. Section names are now editor-only; photos continue with the existing 4px gaps and five-photo sticky layout.
+- Verification passed: TypeScript, targeted ESLint, and the disposable browser/API suite, including removal of empty/populated sections, cross-page and stale-write rejection, preservation of later title overrides and media assets, and the 4px section boundary without headings.
+
+### Cover editing and individual photo removal
+
+- Added a dedicated Cover photo control for projects and gallery pages, with uploads, library selection, and crop placement. Saves update the canonical cover used by Home/Work cards, category previews, and photo page headers.
+- Every gallery photo now has **Remove photo**, including original project slots. Uploads and covers remain available; intentionally emptied galleries no longer fall back to template images.
+- Verification passed: TypeScript, targeted ESLint, and `node scripts/editor/test-covers.mjs`. Disposable browser/API checks cover upload/library selection, cover rendering on Home/Work/photo headers, crop persistence, stale writes, original-slot removal, retained covers/assets, and empty project/gallery persistence.
+
+### Next-project navigation scroll reset
+
+- Reproduced Weddings → Portraits opening at scrollY 13,996 after navigating from the bottom of Weddings.
+- Fresh internal page navigation now resets the browser scroll and Lenis momentum when the destination commits, before the incoming view-transition snapshot. Browser history and hash navigation retain their existing handling.
+- Added a regression for bottom-of-page next-project navigation with wheel momentum, reduced motion, and unavailable View Transition API on desktop and phone.

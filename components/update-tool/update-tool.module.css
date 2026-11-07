@@ -506,3 +506,22 @@
   border-radius: 999px;
   pointer-events: none;
 }
+
+.uploadOrder {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-left: 28px;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.coverPreview {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}

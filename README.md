@@ -21,9 +21,9 @@ npm run test:e2e
 
 ## Structure
 
-- `app/(site)/` contains the home, work, about, journal and contact routes.
+- `app/(site)/` contains the home, work, about, gallery and contact routes.
 - `app/(site)/work/[slug]/` renders all six project pages from static params.
-- `app/(site)/journal/[slug]/` renders all seven article pages from static params.
+- `app/(site)/gallery/[slug]/` renders all seven gallery pages from static params.
 - `content/` owns visible copy, link targets, image paths, ordering and SEO data.
 - `components/` contains the shared UI, layout, cards, motion and page sections.
 - `styles/globals.css` contains the responsive design system and local font faces.

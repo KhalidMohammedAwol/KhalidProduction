@@ -10,8 +10,8 @@
       "href": "/about"
     },
     {
-      "label": "Services",
-      "href": "/journal"
+      "label": "Gallery",
+      "href": "/gallery"
     },
     {
       "label": "Contact",
@@ -19,15 +19,15 @@
     }
   ],
   "footer": {
-    "copyright": "© 2026 Cole Navarro ▪ Marfa, TX",
+    "copyright": "© 2026 Khalid Productions ▪ Seattle, WA",
     "links": [
       {
-        "label": "hello@navarro.studio",
+        "label": "contact@khalidopia.com",
         "href": "mailto:hello@navarro.studio"
       },
       {
         "label": "Instagram",
-        "href": "https://instagram.com",
+        "href": "https://www.instagram.com/khalidopia/",
         "newTab": true
       },
       {
@@ -43,8 +43,8 @@
     ]
   },
   "menu": {
-    "kicker": "College Productions",
-    "place": "Marfa, TX ▪ Worldwide",
+    "kicker": "Khalid Production",
+    "place": "Seattle, WA ",
     "email": {
       "label": "hello@navarro.studio",
       "href": "mailto:hello@navarro.studio"
