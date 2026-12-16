@@ -147,6 +147,12 @@ export interface GallerySection {
 export interface ProjectRecord {
   gallerySections?: GallerySection[];
   galleryManaged?: boolean;
+  videoCards?: {
+    id: string;
+    title: string;
+    href: string;
+    coverSlot: string;
+  }[];
   slug: string;
   title: string;
   year: string;

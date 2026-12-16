@@ -20,7 +20,7 @@ Token-efficient workflow rules for this repository.
 
 ## Communication
 - Keep final responses under 150 words unless asked otherwise.
-- Update project state (`TASKS.md` / `PROGRESS.md`) only when work materially changes.
+- ADD progressive Updates project state (`TASKS.md` / `PROGRESS.md`) only when work materially changes.
 
 ## Project context
 - Next.js snapshot of a published Framer site. Pages under `public/` are byte-for-byte copies served by rewrites in `next.config.mjs`; they are not editable source.

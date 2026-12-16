@@ -1,7 +1,7 @@
 {
   "project.indoor-season.title": {
     "kind": "text",
-    "value": "Outdoor Season"
+    "value": "Creative"
   },
   "site.footer.links.2.label": {
     "kind": "text",
@@ -35,12 +35,48 @@
     "kind": "text",
     "value": "I photograph weddings, portraits, and meaningful celebrations, from Seattle to wherever the story unfolds. Five years in, I still approach every project with fresh eyes, a cinematic perspective, and an appreciation for the moments that make each story unique."
   },
-  "site.navigation.2.label": {
-    "kind": "text",
-    "value": "Gallery"
-  },
   "project.events.year": {
     "kind": "text",
     "value": ""
+  },
+  "project.videos.videoCards.0.title": {
+    "kind": "text",
+    "value": "Engagement "
+  },
+  "project.videos.videoCards.0.href": {
+    "kind": "uri",
+    "value": "https://youtu.be/bFTSwgzDW6w"
+  },
+  "project.videos.videoCards.1.title": {
+    "kind": "text",
+    "value": "Engagement Reel"
+  },
+  "home.intro.lead": {
+    "kind": "multiline",
+    "value": "I’m Khalid, a photographer and filmmaker based in Seattle, WA. "
+  },
+  "home.intro.body": {
+    "kind": "multiline",
+    "value": "For the past 6 years, I have had the opportunity to capture everything from small intimate engagements to big multi day weddings"
+  },
+  "project.indoor-season.client": {
+    "kind": "text",
+    "value": "Noir Way"
+  },
+  "project.indoor-season.description": {
+    "kind": "text",
+    "value": ""
+  },
+  "project.indoor-season.seo.description": {
+    "kind": "seo",
+    "value": "Noir way, dark moody creative brand campaign"
+  },
+  "project.videos.videoCards.2.title": {
+    "kind": "text",
+    "value": "Graduation "
+  },
+  "project.videos.videoCards.2.href": {
+    "kind": "uri",
+    "value": "https://youtu.be/Oq7Uvb-2j40"
   }
 }

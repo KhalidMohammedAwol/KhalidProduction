@@ -1,5 +1,7 @@
 import type { Asset } from "./types";
 
+export const MAX_VIDEO_CARDS = 20;
+
 export interface Film {
   id: string;
   videoId: string;

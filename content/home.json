@@ -7,8 +7,10 @@
   "hero": {
     "title": "NAVARRO STUDIO",
     "image": {
-      "src": "/assets/framerusercontent.com/images/lALcm2ahhwXUzSlPA86lPNQpZ8o.19oms8j.jpg",
-      "alt": ""
+      "src": "/uploads/asset-6a34567e-b54f-42a9-89b7-5e5d1f1cd4d6.jpg",
+      "alt": "",
+      "width": 6095,
+      "height": 3600
     }
   },
   "intro": {
@@ -16,8 +18,10 @@
     "lead": "I’m Cole Navarro, a photographer and filmmaker based in Marfa, Texas. I work wherever the story is: open roads, busy sets, small kitchens, rooftops and a lot of sky.",
     "body": "For twelve years I’ve shot editorials, campaigns and short films for brands and magazines that would rather be remembered than liked. Stills and motion, one eye, one small crew.",
     "portrait": {
-      "src": "/assets/framerusercontent.com/images/wQEiZ63BKt2CzMMpXJTpEcZnjM.04w397s.jpg",
-      "alt": ""
+      "src": "/uploads/asset-f5ecf115-fb90-4890-bfcc-ab3868343b65.jpg",
+      "alt": "",
+      "width": 4421,
+      "height": 5721
     },
     "cta": {
       "label": "About me",

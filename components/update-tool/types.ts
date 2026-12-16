@@ -24,6 +24,7 @@ export interface CatalogSection {
 
 export interface CatalogPage {
   cover?: CatalogImage;
+  videoCards?: { id: string; title: string }[];
   gallerySections: { id: string; title: string }[];
   visible?: boolean;
   id: string;
@@ -34,7 +35,9 @@ export interface CatalogPage {
 }
 
 export interface CatalogImage {
+  imagePath?: string[];
   coverDocId?: string;
+  removable?: boolean;
   sectionId?: string;
   occurrenceId: string;
   slotId: string;
@@ -73,7 +76,10 @@ export interface HistoryEntry {
 
 export type ChangeOperation =
   | { op: "setGalleryVisibility"; slug: string; visible: boolean }
+  | { op: "setImageAsset"; docId: string; path: string[]; assetId: string }
   | { op: "setCoverAsset"; docId: string; assetId: string; position?: string }
+  | { op: "createVideoCard"; title: string; href: string; assetId: string }
+  | { op: "removeVideoCard"; cardId: string }
   | { op: "createGallerySection"; docId: string; title: string }
   | { op: "removeGallerySection"; docId: string; sectionId: string }
   | { op: "createGalleryOccurrence"; docId: string; sectionId?: string; assetId: string; position?: string }

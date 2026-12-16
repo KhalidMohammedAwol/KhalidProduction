@@ -34,6 +34,7 @@ export interface CatalogSection {
 export interface CatalogPage {
   visible?: boolean;
   cover?: CatalogImage;
+  videoCards?: { id: string; title: string }[];
   gallerySections: { id: string; title: string }[];
   id: string;
   label: string;
@@ -43,7 +44,9 @@ export interface CatalogPage {
 }
 
 export interface CatalogImage {
+  imagePath?: string[];
   coverDocId?: string;
+  removable?: boolean;
   sectionId?: string;
   occurrenceId: string;
   slotId: string;
@@ -145,6 +148,27 @@ function labelForSlot(slotId: string): string {
   return match ? `Photo ${Number(match[1])}` : slotId;
 }
 
+function getHomeImages(document: Record<string, unknown>, mediaAssets: MediaAsset[]): CatalogImage[] {
+  const images: CatalogImage[] = [];
+  const add = (imagePath: string[], value: unknown, label: string) => {
+    const src = typeof value === "string" ? value : value && typeof value === "object"
+      ? (value as { src?: unknown }).src : undefined;
+    if (typeof src !== "string") return;
+    const asset = mediaAssets.find((entry) => entry.kind === "image" && entry.src === src);
+    const data = value && typeof value === "object" ? value as Asset : undefined;
+    images.push({ imagePath, occurrenceId: `home:${imagePath.join(":")}`, slotId: imagePath.join("."), label,
+      assetId: asset?.id ?? "", src, alt: data?.alt ?? "", position: data?.position, width: asset?.width,
+      height: asset?.height, route: "/", section: "Home", removable: false });
+  };
+  add(["seo", "image"], (document.seo as Record<string, unknown>)?.image, "SEO image");
+  add(["hero", "image"], (document.hero as Record<string, unknown>)?.image, "Hero image");
+  add(["intro", "portrait"], (document.intro as Record<string, unknown>)?.portrait, "Intro portrait");
+  const items = (document.services as Record<string, unknown>)?.items;
+  if (Array.isArray(items)) items.forEach((item, index) =>
+    add(["services", "items", String(index), "image"], (item as Record<string, unknown>).image, `Service image ${index + 1}`));
+  return images;
+}
+
 export async function buildCatalog(): Promise<Catalog> {
   const [overrides, mediaOccurrences, mediaAssets, hiddenGalleries] = await Promise.all([
     readEditableJson<PageOverrides>("content/page-overrides.json"),
@@ -154,10 +178,22 @@ export async function buildCatalog(): Promise<Catalog> {
   ]);
 
   const pages: CatalogPage[] = [];
+  const videoCoverLabels = new Map<string, string>();
   for (const doc of CONTENT_DOCS) {
-    const document = await readEditableJson<{ cover?: Asset; gallerySections?: { id: string; title: string }[] }>(
+    const document = await readEditableJson<{
+      cover?: Asset;
+      gallerySections?: { id: string; title: string }[];
+      videoCards?: { id: string; title: string; coverSlot: string }[];
+    }>(
       path.posix.join("content", doc.path),
     );
+    if (doc.id === "project.videos") {
+      document.videoCards?.forEach((video, index) => {
+        const title =
+          overrides[`${doc.id}.videoCards.${index}.title`]?.value ?? video.title;
+        videoCoverLabels.set(video.coverSlot, title);
+      });
+    }
     pages.push({
       id: doc.id,
       label: doc.label,
@@ -165,7 +201,13 @@ export async function buildCatalog(): Promise<Catalog> {
       kind: doc.kind,
       visible: doc.kind === "post" ? !hiddenGalleries.includes(doc.id.slice(5)) : doc.kind === "project" ? !hiddenGalleries.includes(`project:${doc.id.slice(8)}`) : undefined,
       sections: buildFields(doc, document, overrides),
-      cover: document.cover && (doc.kind === "project" || doc.kind === "post") ? {
+      videoCards: doc.id === "project.videos"
+        ? (document.videoCards ?? []).map((video, index) => ({
+            id: video.id,
+            title: overrides[`${doc.id}.videoCards.${index}.title`]?.value ?? video.title,
+          }))
+        : undefined,
+      cover: document.cover && (doc.kind === "project" || doc.kind === "post") && doc.id !== "project.videos" ? {
         ...document.cover,
         coverDocId: doc.id,
         occurrenceId: `${doc.id.replace(".", ":")}:cover`,
@@ -184,6 +226,8 @@ export async function buildCatalog(): Promise<Catalog> {
 
   const assetsById = new Map(mediaAssets.map((asset) => [asset.id, asset]));
   const images: CatalogImage[] = [];
+  const homeDocument = await readEditableJson<Record<string, unknown>>("content/home.json");
+  images.push(...getHomeImages(homeDocument, mediaAssets));
 
   for (const [occurrenceId, occurrence] of Object.entries(mediaOccurrences)) {
     const asset = assetsById.get(occurrence.assetId);
@@ -197,12 +241,18 @@ export async function buildCatalog(): Promise<Catalog> {
         (doc.kind === "project" && doc.id === `project.${slug}`) ||
         (doc.kind === "post" && doc.id === `post.${slug}`),
     );
+    const isVideoCover =
+      owner?.id === "project.videos" && videoCoverLabels.has(slotId);
+    const videoCoverTitle = isVideoCover ? videoCoverLabels.get(slotId) : undefined;
+    if (owner?.id === "project.videos" && !isVideoCover) continue;
 
     images.push({
       occurrenceId,
       sectionId: occurrence.sectionId,
       slotId,
-      label: labelForSlot(slotId),
+      label: isVideoCover
+        ? `Video cover: ${videoCoverTitle || slotId}`
+        : labelForSlot(slotId),
       assetId: asset.id,
       src: asset.src ?? "",
       alt: occurrence.alt ?? "",
@@ -210,7 +260,8 @@ export async function buildCatalog(): Promise<Catalog> {
       width: asset.width,
       height: asset.height,
       route: owner?.route ?? "",
-      section: "Gallery",
+      section: isVideoCover ? "Video covers" : "Gallery",
+      removable: !isVideoCover,
     });
   }
 

@@ -50,6 +50,7 @@ const SECTION_LABELS: Record<string, string> = {
   gallery: "Gallery",
   gallerySections: "Photoshoot sections",
   next: "Next project",
+  videoCards: "Video cards",
   sections: "Article",
   relatedSlugs: "Related",
   navigation: "Navigation",
@@ -76,6 +77,7 @@ const SKIP_KEYS = new Set([
   "portrait",
   "art",
   "cover",
+  "coverSlot",
 ]);
 
 const SKIP_ANYWHERE_KEYS = new Set(["slugs", "relatedSlugs"]);

@@ -7,10 +7,6 @@ import { ProjectStory } from "../../../../components/sections/project/ProjectSto
 import { VideosPage } from "../../../../components/sections/video/VideosPage";
 import { getNextProject, getProject, visibleProjects } from "../../../../lib/content";
 import { createMetadata } from "../../../../lib/metadata";
-import {
-  isEnabledCollection,
-  videoCollection,
-} from "../../../../lib/video-content";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -33,10 +29,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
   const nextProject = getNextProject(project);
 
-  if (slug === "videos" && isEnabledCollection(videoCollection)) {
+  if (slug === "videos") {
     return (
       <VideosPage
-        collection={videoCollection}
+        project={project}
         nextProject={nextProject}
         nextLabel={project.next.label}
       />

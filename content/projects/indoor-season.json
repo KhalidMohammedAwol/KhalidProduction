@@ -7,9 +7,11 @@
   "role": "Photography",
   "description": "Dry Creek’s winter coats shot indoors, on a striped sofa in warm lamp light. Dressed for the cold, staying in anyway.",
   "cover": {
-    "src": "/assets/framerusercontent.com/images/rUPplPlH9n3xjhtBG3JJktH3k.02ipttn.jpg",
+    "src": "/uploads/asset-6f21f4df-b521-44dc-b5ca-7a4e17aef97c.jpg",
     "alt": "",
-    "position": "center"
+    "width": 4194,
+    "height": 5242,
+    "position": "61% 25%"
   },
   "gallery": [
     {
@@ -48,7 +50,7 @@
     "slug": "lifeguard-blue"
   },
   "seo": {
-    "title": "Indoor Season — Cole Navarro",
+    "title": "Creative - Khalid Production",
     "description": "Dry Creek’s winter coats shot indoors in warm lamp light.",
     "image": "/assets/framerusercontent.com/images/ad6ngk3IW0v6KYjR4BVZ0epbPU.png"
   }

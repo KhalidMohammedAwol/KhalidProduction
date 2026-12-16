@@ -8,6 +8,11 @@ the authored JSON content, replacing the old global image-group replacement UI.
 - Text fields across Shared site content, Home, About, Contact, the six project
   pages and the seven gallery pages. Fields support per-placement overrides,
   editing the shared source value, and resetting an override to the source.
+- Homepage images, including the hero, intro portrait, SEO image and service-row
+  images, under **Home → Images**.
+- Add/remove video cards and edit their titles and YouTube/Vimeo links on the
+  Videos page. Choose a cover when adding a card, then change it later under
+  **Images → Video covers**.
 - Gallery images per independent slot (20 stable slots per project). Replacing a
   slot uploads an immutable asset under `public/uploads/` and assigns it to that
   one placement only.
@@ -26,6 +31,12 @@ pages have the same control for their listing card and header.
 In **Images**, every gallery photo has a **Remove photo** button, including
 photos in the original gallery. Removing one placement leaves the cover,
 other placements, and the uploaded file intact. An emptied gallery stays empty.
+
+On **Videos → Videos**, add up to 20 cards with a title, optional YouTube/Vimeo
+URL, and a cover chosen from the media library. The editor shows how many slots
+remain. Remove cards there; replace any card's cover later under
+**Videos → Images → Video covers**. Removing a card keeps its image asset in the
+media library.
 
 ## API
 
@@ -87,6 +98,9 @@ removal across the editor and public pages in a disposable copy.
 Run `node scripts/editor/test-sections.mjs` to exercise section creation, photo
 assignment, validation, layout, and lightbox behavior in a disposable copy. It
 does not change the repository's authored content.
+
+Run `node scripts/editor/test-video-cards.mjs` to exercise card creation,
+removal, cover assignment and override reindexing in a disposable copy.
 
 
 ## Public gallery visibility

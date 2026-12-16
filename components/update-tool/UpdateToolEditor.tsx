@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { MAX_VIDEO_CARDS } from "../../content/video-types";
 import { CropPositionPicker } from "./CropPositionPicker";
 import styles from "./update-tool.module.css";
 import type {
@@ -81,6 +82,9 @@ export function UpdateToolEditor() {
         const fields = section.fields.filter((field) => {
           const matchesFilter =
             filter === "all" ||
+            (filter === "videos" &&
+              selectedPage.id === "project.videos" &&
+              field.path[0] === "videoCards") ||
             (filter === "text" && field.kind !== "seo" && field.kind !== "alt") ||
             (filter === "seo" && (field.kind === "seo" || field.kind === "alt"));
           const matchesQuery =
@@ -342,6 +346,7 @@ export function UpdateToolEditor() {
             setQuery={setQuery}
             sections={filteredSections}
             images={filteredImages}
+            mediaLibrary={catalog.mediaLibrary}
             drafts={drafts}
             dirtyCount={dirtyFields.length}
             saving={saving}
@@ -384,6 +389,65 @@ export function UpdateToolEditor() {
               await loadCatalog();
               setFilter("images");
               setSavedNotice("Section created. Add photos below to show it on the page.");
+            }}
+            onCreateVideoCard={async (title, href, assetId) => {
+              if (!catalog) return;
+              setSaving(true);
+              try {
+                const response = await fetch("/api/update-tool/changes", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    revision: catalog.revision,
+                    operations: [{ op: "createVideoCard", title, href, assetId }],
+                  }),
+                });
+                const data = await response.json().catch(() => null);
+                if (!response.ok) {
+                  if (response.status === 409) await reloadAfterMutation();
+                  throw new Error(
+                    data && typeof data.error === "string"
+                      ? data.error
+                      : `Add video failed: ${response.status}`,
+                  );
+                }
+                await reloadAfterMutation();
+                setFilter("videos");
+                setSavedNotice("Video card added.");
+              } finally {
+                setSaving(false);
+              }
+            }}
+            onRemoveVideoCard={async (cardId) => {
+              if (!catalog || saving) return;
+              setSaving(true);
+              setError(null);
+              setSavedNotice(null);
+              try {
+                const response = await fetch("/api/update-tool/changes", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    revision: catalog.revision,
+                    operations: [{ op: "removeVideoCard", cardId }],
+                  }),
+                });
+                const data = await response.json().catch(() => null);
+                if (!response.ok) {
+                  if (response.status === 409) await reloadAfterMutation();
+                  throw new Error(
+                    data && typeof data.error === "string"
+                      ? data.error
+                      : `Remove video failed: ${response.status}`,
+                  );
+                }
+                await reloadAfterMutation();
+                setSavedNotice("Video card removed.");
+              } catch (err) {
+                setError(err instanceof Error ? err.message : "Could not remove video card");
+              } finally {
+                setSaving(false);
+              }
             }}
             onRemoveSection={async (sectionId) => {
               if (!selectedPage || saving) return;
@@ -487,6 +551,7 @@ interface EditorViewProps {
   setQuery: (query: string) => void;
   sections: { id: string; label: string; fields: CatalogField[] }[];
   images: CatalogImage[];
+  mediaLibrary: Catalog["mediaLibrary"];
   drafts: Record<string, Draft>;
   dirtyCount: number;
   saving: boolean;
@@ -498,6 +563,8 @@ interface EditorViewProps {
   canAddImage: boolean;
   onAddImage: (sectionId?: string) => void;
   onCreateSection: (title: string) => Promise<void>;
+  onCreateVideoCard: (title: string, href: string, assetId: string) => Promise<void>;
+  onRemoveVideoCard: (cardId: string) => Promise<void>;
   onToggleVisibility: (slug: string, visible: boolean) => Promise<void>;
   onRemoveSection: (sectionId: string) => Promise<void>;
   onRemoveImage: (image: CatalogImage) => void;
@@ -511,6 +578,7 @@ function EditorView({
   setQuery,
   sections,
   images,
+  mediaLibrary,
   drafts,
   dirtyCount,
   saving,
@@ -522,6 +590,8 @@ function EditorView({
   canAddImage,
   onAddImage,
   onCreateSection,
+  onCreateVideoCard,
+  onRemoveVideoCard,
   onToggleVisibility,
   onRemoveSection,
   onRemoveImage,
@@ -612,7 +682,64 @@ function EditorView({
         </section>
       )}
 
-      {filter === "videos" ? (
+      {filter === "videos" && page?.id === "project.videos" ? (
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>
+            Video cards ({page.videoCards?.length ?? 0}/{MAX_VIDEO_CARDS})
+          </h2>
+          <p className={styles.muted}>
+            {MAX_VIDEO_CARDS - (page.videoCards?.length ?? 0)} card
+            {MAX_VIDEO_CARDS - (page.videoCards?.length ?? 0) === 1 ? "" : "s"} remaining.
+          </p>
+          {dirtyCount > 0 && (
+            <p className={styles.muted}>
+              Save or discard pending edits before adding or removing cards.
+            </p>
+          )}
+          {page.videoCards?.map((card, index) => {
+            const fields = sections.flatMap((section) => section.fields).filter(
+              (field) =>
+                field.path[0] === "videoCards" &&
+                field.path[1] === String(index),
+            );
+            return (
+              <div key={card.id} className={styles.section}>
+                <h3 className={styles.sectionTitle}>
+                  Video {index + 1}: {card.title}
+                </h3>
+                {fields.map((field) => (
+                  <FieldRow
+                    key={field.id}
+                    field={field}
+                    draft={drafts[field.id]}
+                    onChange={onFieldChange}
+                    onReset={onReset}
+                  />
+                ))}
+                <button
+                  type="button"
+                  className={styles.secondaryButton}
+                  disabled={saving || dirtyCount > 0}
+                  onClick={() => void onRemoveVideoCard(card.id)}
+                >
+                  Remove video card
+                </button>
+              </div>
+            );
+          })}
+          {(page.videoCards?.length ?? 0) < MAX_VIDEO_CARDS ? (
+            <CreateVideoCardForm
+              library={mediaLibrary}
+              disabled={saving || dirtyCount > 0}
+              onCreate={onCreateVideoCard}
+            />
+          ) : (
+            <p className={styles.muted}>
+              Maximum reached. Remove a card before adding another.
+            </p>
+          )}
+        </section>
+      ) : filter === "videos" ? (
         <section className={styles.section}>
           <p className={styles.muted}>
             Video editing is not configured. Bunny Stream assets are managed separately.
@@ -620,9 +747,14 @@ function EditorView({
         </section>
       ) : filter === "images" ? (
         <>
+          {page?.id === "project.videos" && dirtyCount > 0 && (
+            <p className={styles.muted}>
+              Save or discard pending edits before changing a video cover.
+            </p>
+          )}
           <ImageGrid
-            title="Existing gallery"
-            busy={saving}
+            title={page?.id === "home" ? "Homepage images" : page?.id === "project.videos" ? "Video covers" : "Existing gallery"}
+            busy={saving || (page?.id === "project.videos" && dirtyCount > 0)}
             images={images.filter((image) => !image.sectionId)}
             onOpenImage={onOpenImage}
             canAdd={canAddImage}
@@ -783,6 +915,89 @@ function CreateSectionForm({ onCreate, disabled }: {
   );
 }
 
+function CreateVideoCardForm({
+  library,
+  onCreate,
+  disabled,
+}: {
+  library: Catalog["mediaLibrary"];
+  onCreate: (title: string, href: string, assetId: string) => Promise<void>;
+  disabled: boolean;
+}) {
+  const [title, setTitle] = useState("");
+  const [href, setHref] = useState("");
+  const [assetId, setAssetId] = useState(library[0]?.id ?? "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  return (
+    <form
+      className={styles.section}
+      onSubmit={async (event) => {
+        event.preventDefault();
+        setBusy(true);
+        setError(null);
+        try {
+          await onCreate(title.trim(), href.trim(), assetId);
+          setTitle("");
+          setHref("");
+        } catch (err) {
+          setError(err instanceof Error ? err.message : "Could not add video card");
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      <h3 className={styles.sectionTitle}>Add video card</h3>
+      <label className={styles.fieldLabel} htmlFor="new-video-title">Title</label>
+      <input
+        id="new-video-title"
+        className={styles.input}
+        value={title}
+        maxLength={120}
+        required
+        onChange={(event) => setTitle(event.target.value)}
+      />
+      <label className={styles.fieldLabel} htmlFor="new-video-link">YouTube or Vimeo URL</label>
+      <input
+        id="new-video-link"
+        className={styles.input}
+        type="url"
+        value={href}
+        maxLength={2048}
+        placeholder="https://youtu.be/… or https://vimeo.com/…"
+        onChange={(event) => setHref(event.target.value)}
+      />
+      <label className={styles.fieldLabel} htmlFor="new-video-cover">Cover image</label>
+      <select
+        id="new-video-cover"
+        className={styles.input}
+        value={assetId}
+        required
+        disabled={busy || disabled || library.length === 0}
+        onChange={(event) => setAssetId(event.target.value)}
+      >
+        {library.map((asset, index) => (
+          <option key={asset.id} value={asset.id}>
+            Image {index + 1} · {asset.src.split("/").pop()}
+          </option>
+        ))}
+      </select>
+      {library.length === 0 && (
+        <p className={styles.muted}>Add an image to the media library before creating a video card.</p>
+      )}
+      {error && <p className={styles.noticeError} role="alert">{error}</p>}
+      <button
+        type="submit"
+        className={styles.primaryButton}
+        disabled={busy || disabled || library.length === 0 || !title.trim() || !assetId}
+      >
+        {busy ? "Adding…" : "Add video card"}
+      </button>
+    </form>
+  );
+}
+
 function ImageGrid({
   title,
   images,
@@ -829,9 +1044,13 @@ function ImageGrid({
               <img className={styles.thumb} src={image.src} alt={image.alt || image.label} />
               <div className={styles.imageMeta}>
                 <h3 className={styles.imageTitle}>{image.label}</h3>
-                <p className={styles.imageAlt}>
-                  Group {Math.floor(index / 5) + 1} · {["Full width", "Left top", "Left bottom", "Sticky right", "Full width"][index % 5]}
-                </p>
+                {image.removable === false ? (
+                  <p className={styles.imageAlt}>{image.section} · {image.slotId}</p>
+                ) : (
+                  <p className={styles.imageAlt}>
+                    Group {Math.floor(index / 5) + 1} · {["Full width", "Left top", "Left bottom", "Sticky right", "Full width"][index % 5]}
+                  </p>
+                )}
                 <p className={styles.imageAlt}>{image.alt || "No alt text"}</p>
                 <p className={styles.imageRoute}>
                   {image.route || "unused"} · {image.slotId}
@@ -843,17 +1062,19 @@ function ImageGrid({
                   disabled={busy}
                   onClick={() => onOpenImage(image)}
                 >
-                  Replace this placement
+                  {image.section === "Video covers" ? "Set video cover" : "Replace this placement"}
                 </button>
-                <button
-                  type="button"
-                  className={styles.secondaryButton}
-                  style={{ width: "100%", marginTop: 8 }}
-                  disabled={busy}
-                  onClick={() => onRemove(image)}
-                >
-                  Remove photo
-                </button>
+                {image.removable !== false && (
+                  <button
+                    type="button"
+                    className={styles.secondaryButton}
+                    style={{ width: "100%", marginTop: 8 }}
+                    disabled={busy}
+                    onClick={() => onRemove(image)}
+                  >
+                    Remove photo
+                  </button>
+                )}
               </div>
             </article>
           ))}
@@ -884,6 +1105,7 @@ function ImageDialog({
 }: ImageDialogProps) {
   const isAdd = page != null;
   const isCover = Boolean(image?.coverDocId);
+  const isVideoCover = image?.section === "Video covers";
   const [files, setFiles] = useState<File[]>([]);
   const [uploadProgress, setUploadProgress] = useState("");
   const stagedAssets = useRef(new Map<File, string>());
@@ -895,7 +1117,11 @@ function ImageDialog({
 
   const dialogTitle = isAdd
     ? `Add photos to ${page!.gallerySections.find((section) => section.id === sectionId)?.title ?? page!.label}`
-    : isCover ? "Change cover photo" : `Replace ${image?.label ?? ""}`;
+    : isCover
+      ? "Change cover photo"
+      : isVideoCover
+        ? `Set ${image?.label ?? "video cover"}`
+        : `Replace ${image?.label ?? ""}`;
   const dialogSubtitle = isAdd
     ? page!.route
     : `${image?.route || "unused"} · ${image?.slotId}`;
@@ -975,13 +1201,10 @@ function ImageDialog({
           }))
         : image?.coverDocId
           ? [{ op: "setCoverAsset", docId: image.coverDocId, assetId: targetAssetIds[0], position }]
+        : image?.imagePath
+          ? [{ op: "setImageAsset", docId: "home", path: image.imagePath, assetId: targetAssetIds[0] }]
         : image
-          ? [{
-              op: "assignAssetToOccurrence",
-              occurrenceId: image.occurrenceId,
-              assetId: targetAssetIds[0],
-              position,
-            }]
+          ? [{ op: "assignAssetToOccurrence", occurrenceId: image.occurrenceId, assetId: targetAssetIds[0], position }]
           : [];
 
       const response = await fetch("/api/update-tool/changes", {

@@ -1,13 +1,15 @@
 {
   "project:videos:gallery:videos-g001": {
     "id": "project:videos:gallery:videos-g001",
-    "assetId": "asset-de29287bba67",
-    "alt": ""
+    "assetId": "asset-13da1efc-ac87-41a9-84ae-8950f5794d82",
+    "alt": "",
+    "position": "50% 50%"
   },
   "project:videos:gallery:videos-g002": {
     "id": "project:videos:gallery:videos-g002",
-    "assetId": "asset-a48b928ab5ba",
-    "alt": ""
+    "assetId": "asset-a02e3c22-00b5-4e91-a4bd-1a4250bed5a9",
+    "alt": "",
+    "position": "50% 50%"
   },
   "project:videos:gallery:videos-g003": {
     "id": "project:videos:gallery:videos-g003",
@@ -461,103 +463,75 @@
   },
   "project:indoor-season:gallery:indoor-season-g001": {
     "id": "project:indoor-season:gallery:indoor-season-g001",
-    "assetId": "asset-7f2daa324fc0",
-    "alt": ""
+    "assetId": "asset-c9d10ace-3a31-4347-8010-e6ad5678c331",
+    "alt": "",
+    "position": "52% 19%"
   },
   "project:indoor-season:gallery:indoor-season-g002": {
     "id": "project:indoor-season:gallery:indoor-season-g002",
-    "assetId": "asset-990778e0e202",
-    "alt": ""
+    "assetId": "asset-883d9b41-832e-4dd8-b33e-7e890009d6ec",
+    "alt": "",
+    "position": "50% 13%"
   },
   "project:indoor-season:gallery:indoor-season-g003": {
     "id": "project:indoor-season:gallery:indoor-season-g003",
-    "assetId": "asset-28dc3504f826",
-    "alt": ""
+    "assetId": "asset-6fa9efaf-48cc-45cd-9f28-ce62c0f54a65",
+    "alt": "",
+    "position": "38% 30%"
   },
   "project:indoor-season:gallery:indoor-season-g004": {
     "id": "project:indoor-season:gallery:indoor-season-g004",
-    "assetId": "asset-faad1e3b316f",
-    "alt": ""
+    "assetId": "asset-b43f8345-8aac-40ea-a147-fd631bddc912",
+    "alt": "",
+    "position": "47% 18%"
   },
   "project:indoor-season:gallery:indoor-season-g005": {
     "id": "project:indoor-season:gallery:indoor-season-g005",
-    "assetId": "asset-41bdab46c042",
-    "alt": ""
+    "assetId": "asset-62ba765d-ecd4-412f-8ff1-19cbb7c3e138",
+    "alt": "",
+    "position": "36% 16%"
   },
   "project:indoor-season:gallery:indoor-season-g006": {
     "id": "project:indoor-season:gallery:indoor-season-g006",
-    "assetId": "asset-7f2daa324fc0",
-    "alt": ""
+    "assetId": "asset-344cc73f-25b4-40ba-bfeb-3004a1597ce2",
+    "alt": "",
+    "position": "53% 20%"
   },
   "project:indoor-season:gallery:indoor-season-g007": {
     "id": "project:indoor-season:gallery:indoor-season-g007",
-    "assetId": "asset-990778e0e202",
-    "alt": ""
+    "assetId": "asset-35ea85f3-1de7-4442-87cb-279a5391691e",
+    "alt": "",
+    "position": "64% 49%"
   },
   "project:indoor-season:gallery:indoor-season-g008": {
     "id": "project:indoor-season:gallery:indoor-season-g008",
-    "assetId": "asset-28dc3504f826",
-    "alt": ""
+    "assetId": "asset-d21fbc3f-949d-4a02-a4f4-f8f8804e690e",
+    "alt": "",
+    "position": "50% 39%"
   },
   "project:indoor-season:gallery:indoor-season-g009": {
     "id": "project:indoor-season:gallery:indoor-season-g009",
-    "assetId": "asset-faad1e3b316f",
-    "alt": ""
+    "assetId": "asset-f1860530-2ad2-46ba-9f7a-28b3b4e0aa0c",
+    "alt": "",
+    "position": "50% 50%"
   },
   "project:indoor-season:gallery:indoor-season-g010": {
     "id": "project:indoor-season:gallery:indoor-season-g010",
-    "assetId": "asset-41bdab46c042",
-    "alt": ""
+    "assetId": "asset-153ae58f-79b1-477d-878b-ef1f2faac324",
+    "alt": "",
+    "position": "45% 24%"
   },
   "project:indoor-season:gallery:indoor-season-g011": {
     "id": "project:indoor-season:gallery:indoor-season-g011",
-    "assetId": "asset-7f2daa324fc0",
-    "alt": ""
+    "assetId": "asset-2e8b13d3-f3e2-42f4-9043-868c77c35afc",
+    "alt": "",
+    "position": "52% 27%"
   },
   "project:indoor-season:gallery:indoor-season-g012": {
     "id": "project:indoor-season:gallery:indoor-season-g012",
-    "assetId": "asset-990778e0e202",
-    "alt": ""
-  },
-  "project:indoor-season:gallery:indoor-season-g013": {
-    "id": "project:indoor-season:gallery:indoor-season-g013",
-    "assetId": "asset-28dc3504f826",
-    "alt": ""
-  },
-  "project:indoor-season:gallery:indoor-season-g014": {
-    "id": "project:indoor-season:gallery:indoor-season-g014",
-    "assetId": "asset-faad1e3b316f",
-    "alt": ""
-  },
-  "project:indoor-season:gallery:indoor-season-g015": {
-    "id": "project:indoor-season:gallery:indoor-season-g015",
-    "assetId": "asset-41bdab46c042",
-    "alt": ""
-  },
-  "project:indoor-season:gallery:indoor-season-g016": {
-    "id": "project:indoor-season:gallery:indoor-season-g016",
-    "assetId": "asset-7f2daa324fc0",
-    "alt": ""
-  },
-  "project:indoor-season:gallery:indoor-season-g017": {
-    "id": "project:indoor-season:gallery:indoor-season-g017",
-    "assetId": "asset-990778e0e202",
-    "alt": ""
-  },
-  "project:indoor-season:gallery:indoor-season-g018": {
-    "id": "project:indoor-season:gallery:indoor-season-g018",
-    "assetId": "asset-28dc3504f826",
-    "alt": ""
-  },
-  "project:indoor-season:gallery:indoor-season-g019": {
-    "id": "project:indoor-season:gallery:indoor-season-g019",
-    "assetId": "asset-faad1e3b316f",
-    "alt": ""
-  },
-  "project:indoor-season:gallery:indoor-season-g020": {
-    "id": "project:indoor-season:gallery:indoor-season-g020",
-    "assetId": "asset-41bdab46c042",
-    "alt": ""
+    "assetId": "asset-00224c8c-c466-43ce-bba4-157c1f1a7491",
+    "alt": "",
+    "position": "50% 27%"
   },
   "project:lifeguard-blue:gallery:lifeguard-blue-g001": {
     "id": "project:lifeguard-blue:gallery:lifeguard-blue-g001",
@@ -877,5 +851,17 @@
     "alt": "",
     "sectionId": "shoot-c9181731-8694-480c-976e-66937b7a374e",
     "position": "50% 50%"
+  },
+  "project:videos:gallery:video-1b2a260a-60e6-4891-abca-3fdfa3640e63": {
+    "id": "project:videos:gallery:video-1b2a260a-60e6-4891-abca-3fdfa3640e63",
+    "assetId": "asset-ba1150a8-f48e-4c95-86a9-273b4d7ccbcb",
+    "alt": "",
+    "position": "50% 50%"
+  },
+  "project:videos:gallery:video-7a694b10-5bea-4365-92ba-2fb4f1db8bcf": {
+    "id": "project:videos:gallery:video-7a694b10-5bea-4365-92ba-2fb4f1db8bcf",
+    "assetId": "asset-1100c699-0f57-4fc5-aa60-d7db79ed8c00",
+    "alt": "",
+    "position": "37% 38%"
   }
 }

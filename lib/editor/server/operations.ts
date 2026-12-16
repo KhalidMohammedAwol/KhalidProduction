@@ -1,6 +1,7 @@
 import { randomUUID } from "crypto";
 import path from "path";
 import type { Asset } from "../../../content/types";
+import { MAX_VIDEO_CARDS } from "../../../content/video-types";
 import type { ImageOccurrence, MediaAsset, PageOverrides } from "../../../content/editor-types";
 import { CONTENT_DOCS, classifyField } from "../registry";
 import {
@@ -13,7 +14,10 @@ import {
 
 export type ChangeOperation =
   | { op: "setGalleryVisibility"; slug: string; visible: boolean }
+  | { op: "setImageAsset"; docId: string; path: string[]; assetId: string }
   | { op: "setCoverAsset"; docId: string; assetId: string; position?: string }
+  | { op: "createVideoCard"; title: string; href: string; assetId: string }
+  | { op: "removeVideoCard"; cardId: string }
   | { op: "createGallerySection"; docId: string; title: string }
   | { op: "removeGallerySection"; docId: string; sectionId: string }
   | { op: "createGalleryOccurrence"; docId: string; sectionId?: string; assetId: string; position?: string }
@@ -89,6 +93,100 @@ async function applyCreateGallerySection(docId: string, title: string, revision:
   return id;
 }
 
+async function applyCreateVideoCard(
+  title: string,
+  href: string,
+  assetId: string,
+  revision: string,
+) {
+  if (typeof title !== "string" || !title.trim() || title.trim().length > 120) {
+    throw new EditorError(400, "Enter a video title of 1–120 characters");
+  }
+  if (typeof href !== "string" || href.length > 2048) {
+    throw new EditorError(400, "Video links must be 2048 characters or fewer");
+  }
+
+  const { doc, document } = await loadCanonical("project.videos");
+  const cards = getVideoCards(document);
+  if (cards.length >= MAX_VIDEO_CARDS) {
+    throw new EditorError(400, `A maximum of ${MAX_VIDEO_CARDS} video cards is allowed`);
+  }
+  const assets = await readEditableJson<MediaAsset[]>("content/media-assets.json");
+  const asset = assets.find(
+    (entry) => entry.id === assetId && entry.kind === "image" && entry.src,
+  );
+  if (!asset) throw new EditorError(404, "Choose an image from the media library");
+
+  const occurrences = await readEditableJson<Record<string, ImageOccurrence>>(
+    "content/media-occurrences.json",
+  );
+  const id = `video-${randomUUID()}`;
+  const coverSlot = id;
+  const occurrenceId = `project:videos:gallery:${coverSlot}`;
+  cards.push({ id, title: title.trim(), href: href.trim(), coverSlot });
+  document.videoCards = cards;
+  occurrences[occurrenceId] = {
+    id: occurrenceId,
+    assetId: asset.id,
+    alt: "",
+    position: "50% 50%",
+  };
+
+  const file = path.posix.join("content", doc.path);
+  await backupFile(file, revision);
+  await backupFile("content/media-occurrences.json", revision);
+  await writeJsonAtomic(file, document);
+  await writeJsonAtomic("content/media-occurrences.json", occurrences);
+  return id;
+}
+
+async function applyRemoveVideoCard(cardId: string, revision: string) {
+  if (typeof cardId !== "string" || !cardId) {
+    throw new EditorError(400, "Choose a video card to remove");
+  }
+  const { doc, document } = await loadCanonical("project.videos");
+  const cards = getVideoCards(document);
+  const index = cards.findIndex((card) => card.id === cardId);
+  if (index < 0) throw new EditorError(404, "Unknown video card");
+
+  const [removed] = cards.splice(index, 1);
+  document.videoCards = cards;
+  const occurrences = await readEditableJson<Record<string, ImageOccurrence>>(
+    "content/media-occurrences.json",
+  );
+  if (!cards.some((card) => card.coverSlot === removed.coverSlot)) {
+    delete occurrences[`project:videos:gallery:${removed.coverSlot}`];
+  }
+
+  const overrides = await readEditableJson<PageOverrides>("content/page-overrides.json");
+  const overridePrefix = `${doc.id}.videoCards.`;
+  const nextOverrides: PageOverrides = {};
+  for (const [key, value] of Object.entries(overrides)) {
+    if (!key.startsWith(overridePrefix)) {
+      nextOverrides[key] = value;
+      continue;
+    }
+    const match = key.slice(overridePrefix.length).match(/^(\d+)(\..+)$/);
+    if (!match) {
+      nextOverrides[key] = value;
+      continue;
+    }
+    const oldIndex = Number(match[1]);
+    if (oldIndex === index) continue;
+    const newIndex = oldIndex > index ? oldIndex - 1 : oldIndex;
+    nextOverrides[`${overridePrefix}${newIndex}${match[2]}`] = value;
+  }
+
+  const file = path.posix.join("content", doc.path);
+  await backupFile(file, revision);
+  await backupFile("content/media-occurrences.json", revision);
+  await backupFile("content/page-overrides.json", revision);
+  await writeJsonAtomic(file, document);
+  await writeJsonAtomic("content/media-occurrences.json", occurrences);
+  await writeJsonAtomic("content/page-overrides.json", nextOverrides);
+  return cardId;
+}
+
 async function applyRemoveGallerySection(docId: string, sectionId: string, revision: string) {
   const { doc, document } = await loadGalleryDocument(docId);
   const sections = (document.gallerySections ?? []) as { id: string; title: string }[];
@@ -160,6 +258,21 @@ async function applyCreateGalleryOccurrence(
 }
 
 const MEDIA_ROOT_KEYS = new Set(["cover", "gallery", "image", "portrait", "art"]);
+
+interface VideoCardEntry {
+  id: string;
+  title: string;
+  href: string;
+  coverSlot: string;
+}
+
+function getVideoCards(document: Record<string, unknown>): VideoCardEntry[] {
+  if (document.videoCards === undefined) return [];
+  if (!Array.isArray(document.videoCards)) {
+    throw new EditorError(400, "Video card content is invalid");
+  }
+  return document.videoCards as VideoCardEntry[];
+}
 
 function validateSegments(segments: string[]): void {
   for (const segment of segments) {
@@ -317,6 +430,38 @@ async function applyAssetAssignment(
   return occurrenceId;
 }
 
+async function applyImageAsset(
+  docId: string,
+  segments: string[],
+  assetId: string,
+  revisionBefore: string,
+): Promise<string> {
+  if (docId !== "home" || !segments.length || !["image", "portrait"].includes(segments.at(-1) ?? "")) {
+    throw new EditorError(400, "Only homepage image placements can be changed here");
+  }
+  const { doc, document } = await loadCanonical(docId);
+  const current = resolvePath(document, segments);
+  const assets = await readEditableJson<MediaAsset[]>("content/media-assets.json");
+  const asset = assets.find((entry) => entry.id === assetId && entry.kind === "image" && entry.src);
+  if (!asset) throw new EditorError(404, "Unknown image asset");
+
+  if (typeof current === "string") {
+    setPath(document, segments, asset.src!);
+  } else if (current && typeof current === "object" && "src" in current) {
+    const image = current as Record<string, unknown>;
+    image.src = asset.src;
+    image.width = asset.width;
+    image.height = asset.height;
+  } else {
+    throw new EditorError(400, "Target is not an editable image");
+  }
+
+  const file = path.posix.join("content", doc.path);
+  await backupFile(file, revisionBefore);
+  await writeJsonAtomic(file, document);
+  return [doc.id, ...segments].join(".");
+}
+
 async function applyCreatePostGalleryOccurrence(
   slug: string,
   assetId: string,
@@ -416,8 +561,21 @@ export async function applyChanges(
       await backupFile("content/gallery-visibility.json", current);
       await writeJsonAtomic("content/gallery-visibility.json", [...next]);
       affected.push(operation.slug);
+    } else if (operation.op === "setImageAsset") {
+      affected.push(await applyImageAsset(operation.docId, operation.path, operation.assetId, current));
     } else if (operation.op === "setCoverAsset") {
       affected.push(await applyCoverAsset(operation.docId, operation.assetId, operation.position, current));
+    } else if (operation.op === "createVideoCard") {
+      affected.push(
+        await applyCreateVideoCard(
+          operation.title,
+          operation.href,
+          operation.assetId,
+          current,
+        ),
+      );
+    } else if (operation.op === "removeVideoCard") {
+      affected.push(await applyRemoveVideoCard(operation.cardId, current));
     } else if (operation.op === "createGallerySection") {
       affected.push(await applyCreateGallerySection(operation.docId, operation.title, current));
     } else if (operation.op === "removeGallerySection") {
